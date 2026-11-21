@@ -1,0 +1,117 @@
+# Definição da fábrica. Edite este arquivo para trocar modelos, rótulos ou portões.
+# Não coloque chaves de API, tokens ou senhas aqui.
+
+version: 0.1.0
+
+language:
+  docs: pt-BR
+  identifiers: en
+
+product:
+  name: Fashion Retail App
+  codename: vitrine
+  summary: >
+    Aplicativo móvel de e-commerce de moda, com catálogo, página de produto,
+    sacola, checkout e conta.
+  status: not-started
+  source_policy: public-observable-behavior-only
+
+pipeline:
+  description: >
+    Uma issue carrega um rótulo de etapa. needs-info é pausa, não etapa.
+    Deploy e monitoramento ficam depois de done e ainda são manuais.
+  stages:
+    - id: triage
+      label: triage
+      agent: triage
+      next: ready-for-spec
+    - id: spec
+      label: ready-for-spec
+      agent: spec-writer
+      next: spec-pr
+    - id: spec-critique
+      label: spec-pr
+      agent: spec-critic
+      next: ready-to-implement
+      note: O próximo rótulo só é aplicado por uma pessoa, depois da crítica.
+    - id: implement
+      label: ready-to-implement
+      agent: implementer
+      next: implementation-pr
+    - id: review
+      label: implementation-pr
+      agent: reviewer
+      next: review
+    - id: verify
+      label: review
+      agent: verifier
+      next: done
+      note: O verifier não aplica done. Quem faz o merge aplica done.
+    - id: deploy
+      label: done
+      agent: human
+      next: monitor
+      note: Sem automação neste esqueleto.
+    - id: monitor
+      label: null
+      agent: monitor
+      next: triage
+      note: Achados voltam como issue nova com o rótulo triage.
+
+pause_label: needs-info
+
+models:
+  # Ids abaixo são sugestões. Use o id exato da sua conta.
+  # O juiz tem de ser outro provedor que não o autor do artefato julgado.
+  author:
+    provider: xai
+    model: grok
+  judge:
+    provider: anthropic
+    model: claude
+    alternatives:
+      - openai
+      - google
+
+roles:
+  triage:
+    agent_file: factory/agents/triage.md
+    model_slot: author
+  spec-writer:
+    agent_file: factory/agents/spec-writer.md
+    model_slot: author
+  spec-critic:
+    agent_file: factory/agents/spec-critic.md
+    model_slot: judge
+    judges: spec-writer
+  implementer:
+    agent_file: factory/agents/implementer.md
+    model_slot: author
+  reviewer:
+    agent_file: factory/agents/reviewer.md
+    model_slot: judge
+    judges: implementer
+  verifier:
+    agent_file: factory/agents/verifier.md
+    model_slot: judge
+    judges: implementer
+  monitor:
+    agent_file: factory/agents/monitor.md
+    model_slot: author
+
+human_gates:
+  - id: approve-spec
+    who: human-product-owner
+    when: O pull request da spec está aberto e o spec critic já comentou.
+    action: Aplicar ready-to-implement na issue. Sem este rótulo, ninguém implementa.
+  - id: accept-delivery
+    who: human-product-owner
+    when: Reviewer e verifier deixaram comentários e evidências no pull request de código.
+    action: Fazer o merge e aplicar done. Pedir ajuste se a evidência não sustentar a spec.
+
+rules:
+  - Um modelo não julga artefato que ele mesmo escreveu.
+  - Implementação só começa com spec aprovada no repositório e rótulo ready-to-implement.
+  - A fonte do produto é comportamento observável publicamente em apps de varejo de moda.
+  - Código, dados e documentos internos de terceiros ficam de fora.
+  - Segredos não entram no git.

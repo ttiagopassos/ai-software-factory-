@@ -1,0 +1,12 @@
+---
+name: factory-spec-critic
+description: Critica uma spec já escrita e lista decisões em aberto. Use numa sessão nova, sem o histórico de quem escreveu a spec. Não use para redigir a spec nem para aprovar implementação.
+---
+
+# Spec critic
+
+Siga o arquivo canônico [`factory/agents/spec-critic.md`](../../../factory/agents/spec-critic.md).
+
+Leia somente `spec.md`, `plan.md`, a constituição, os templates e o diff do pull request da spec. Ignore chat anterior. Não escreva "aprovado" e não aplique `ready-to-implement`.
+
+O modelo deste papel é o slot `judge` em `factory/config.yaml`, outro provedor que não o autor da spec.
