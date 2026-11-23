@@ -22,7 +22,7 @@ O corte de produto previsto, sujeito à sua decisão, cobre:
 
 Entender o produto o bastante para escrever a **spec de produto** (`specs/<numero>-vitrine-discovery/spec.md`), pronta para o spec critic e para a sua leitura.
 
-Esta issue para na spec de produto. A spec técnica vem numa issue seguinte, depois que você aceitar o comportamento.
+Esta issue para na spec de produto. Depois que você aceitar o comportamento, o próximo rótulo é `ready-for-ux`. A spec técnica vem depois da UX aceita. O formato dessa etapa está exemplificado em [`001-vitrine-ux-spec.md`](001-vitrine-ux-spec.md). Aquele arquivo não substitui a spec de produto.
 
 ## Restrição de fontes
 
@@ -55,8 +55,9 @@ A triagem deve devolver estas perguntas se ainda estiverem abertas, com o rótul
 - Decisão que você ainda não tomou está marcada como `NEEDS CLARIFICATION`, não resolvida pelo agente.
 - A seção de fontes da spec repete a restrição deste rascunho.
 - O spec critic comentou o pull request da spec numa sessão sem o chat de quem escreveu.
-- O rótulo `ready-to-implement` não foi aplicado. Ele espera você.
+- O rótulo `ready-for-ux` não foi aplicado. Ele espera você aceitar a spec de produto.
+- O rótulo `ready-to-implement` não foi aplicado.
 
 ## Como a fábrica trata esta issue
 
-Triagem confirma o corte e as perguntas. Spec writer produz só a spec de produto. Ninguém implementa a partir deste rascunho.
+Triagem confirma o corte e as perguntas. Spec writer produz só a spec de produto. A UX só começa depois que você aplicar `ready-for-ux`. Ninguém implementa a partir deste rascunho.

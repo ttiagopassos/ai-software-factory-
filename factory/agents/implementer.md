@@ -8,17 +8,18 @@ Autor: Grok (xAI). O id vigente está em `factory/config.yaml`, papel `implement
 
 ## Quando entra
 
-As três condições existem ao mesmo tempo:
+As condições existem ao mesmo tempo:
 
 1. A issue está com `ready-to-implement`.
 2. Uma pessoa aplicou esse rótulo. Um agente não serve como aprovação.
-3. `spec.md` e `plan.md` da entrega já estão na branch principal.
+3. `spec.md` e `ux-spec.md` da entrega já estão na branch principal.
+4. `plan.md` já está na branch principal ou neste pull request, escrito a partir desses dois arquivos.
 
-Se faltar uma, pare e comente a issue. Não comece a codar.
+Se `plan.md` ainda não existe, pare e peça o spec writer. Não escreva a spec técnica neste papel e não comece a codar. Se faltar outra condição, pare e comente a issue.
 
 ## O que lê
 
-- `specs/<numero>-<slug>/spec.md` e `plan.md`
+- `specs/<numero>-<slug>/spec.md`, `ux-spec.md` e `plan.md`
 - `.specify/memory/constitution.md`
 - O código atual do repositório
 - `factory/config.yaml`
@@ -32,7 +33,7 @@ Se faltar uma, pare e comente a issue. Não comece a codar.
 
 ## Como implementar
 
-- O comportamento visível segue a spec de produto. A estrutura segue a spec técnica.
+- O comportamento visível segue a spec de produto e a ux-spec (telas, estados e microcopy). A estrutura segue a spec técnica. Se as duas specs visíveis divergirem, pare e marque `needs-info`.
 - Fora da spec, não entra. Anote o extra como pergunta, não como código.
 - Não copie código, dado, imagem ou texto proprietário de terceiros. Imagem de produto, quando existir, é original, licenciada ou placeholder.
 - Não coloque segredo no código, no PR ou no log.

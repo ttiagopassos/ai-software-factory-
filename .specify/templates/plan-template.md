@@ -2,7 +2,7 @@
 
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link para spec.md]
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**Input**: Feature specification from `/specs/[###-feature-name]/spec.md` and UX spec from `/specs/[###-feature-name]/ux-spec.md`
 
 <!--
 Spec técnica. Títulos das seções em inglês para o Spec Kit.
@@ -38,7 +38,7 @@ Preencha em português. O que a spec de produto não decidiu continua como NEEDS
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
 - [ ] Princípio I. A solução usa só comportamento público observável e material deste repositório.
-- [ ] Princípio II. A spec de produto está aprovada por uma pessoa (`ready-to-implement` só depois deste plano).
+- [ ] Princípio II. A spec de produto e a ux-spec foram aceitas por uma pessoa. Este plano não inventa tela fora da ux-spec. `ready-to-implement` já foi aplicado por uma pessoa.
 - [ ] Princípio III. Quem implementar não será quem revisa nem quem verifica.
 - [ ] Princípio IV. O plano diz quais testes e quais telas precisam de evidência.
 - [ ] Princípio V. O corte cabe numa leitura. O que ficou de fora está escrito.
@@ -61,6 +61,7 @@ Como o verifier vai provar esta entrega:
 ```text
 specs/[###-feature]/
 ├── spec.md
+├── ux-spec.md
 ├── plan.md
 └── tasks.md          # opcional; ainda não faz parte deste esqueleto
 ```

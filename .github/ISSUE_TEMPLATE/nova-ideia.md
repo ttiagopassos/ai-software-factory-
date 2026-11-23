@@ -28,6 +28,10 @@ Escreva o que você já observou, sem colar material fechado:
 
 Como você vai olhar e dizer que ficou certo?
 
+## Experiência
+
+Se esta ideia mudar tela, a UX vem depois da spec de produto e antes do código. Um designer humano e um link de Figma podem entrar nessa etapa. Dá para seguir sem os dois, se você dispensar.
+
 ## Decisões que ainda são suas
 
 Liste o que o agente não deve inventar. Se não houver, escreva "nenhuma".

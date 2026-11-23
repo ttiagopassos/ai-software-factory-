@@ -11,9 +11,11 @@ set -euo pipefail
 # A descrição do GitHub aceita no máximo 100 caracteres.
 LABELS=(
   "triage|FBCA04|Ideia nova. A triagem classifica e encaminha."
-  "ready-for-spec|C5DEF5|Triagem concluída. Pode escrever a spec de produto e a técnica."
-  "spec-pr|1D76DB|Spec em pull request. Falta crítica e aprovação humana."
-  "ready-to-implement|0E8A16|Uma pessoa aprovou a spec. A implementação pode começar."
+  "ready-for-spec|C5DEF5|Triagem concluída. Pode escrever a spec de produto."
+  "spec-pr|1D76DB|Spec de produto em pull request. Falta crítica e aprovação."
+  "ready-for-ux|F7C6C7|Spec de produto aprovada. Pode desenhar a experiência."
+  "ux-pr|B35588|UX em pull request. Falta revisão e o ok humano."
+  "ready-to-implement|0E8A16|UX aceita por uma pessoa. Spec técnica e código podem começar."
   "implementation-pr|0052CC|Código em pull request. Falta revisão e verificação."
   "review|D93F0B|Revisão de código e verificação com evidências."
   "done|6F42C1|Entregue. O pull request foi aceito e incorporado."

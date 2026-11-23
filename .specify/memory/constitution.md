@@ -16,13 +16,15 @@ Código, dados, imagens e documentos internos de terceiros NÃO DEVEM entrar na 
 
 ### II. Human approves the spec
 
-Nenhum agente DEVE implementar sem as duas condições: a spec de produto e a spec técnica estão na branch principal, e uma pessoa aplicou o rótulo `ready-to-implement`.
+Nenhum agente DEVE implementar sem a spec de produto, a ux-spec e a spec técnica, e sem uma pessoa ter aplicado o rótulo `ready-to-implement`.
 
-O agente que escreveu a spec NÃO DEVE aplicar esse rótulo.
+`ready-for-ux` DEVE ser aplicado por uma pessoa, e só autoriza o desenho. `ready-to-implement` DEVE ser aplicado por uma pessoa, e só depois da ux-spec revista por outro provedor. O link de Figma e a aprovação de um designer humano são opcionais. Sem designer, a pessoa product owner DEVE registrar `dispensado` no handoff da ux-spec antes desse rótulo.
+
+Quem escreveu a spec de produto ou a ux-spec NÃO DEVE aplicar `ready-for-ux` nem `ready-to-implement`.
 
 ### III. No model grades its own work
 
-O provedor que escreveu um artefato NÃO DEVE ser o provedor que julga esse artefato. Spec critic, reviewer e verifier DEVEM usar o slot `judge` de `factory/config.yaml`. Spec writer e implementer DEVEM usar o slot `author`.
+O provedor que escreveu um artefato NÃO DEVE ser o provedor que julga esse artefato. Spec critic, a revisão da ux-spec, reviewer e verifier DEVEM usar o slot `judge` de `factory/config.yaml`. Spec writer e implementer DEVEM usar o slot `author`. O agente de UX DEVE usar o modelo do papel `ux` (Grok 4.7, até você trocar o id). A revisão da ux-spec DEVE ocorrer numa sessão nova, sem o chat de quem desenhou.
 
 ### IV. Evidence before done
 
@@ -67,13 +69,13 @@ Edite este bloco quando quiser apertar ou afrouxar a barra. Os princípios I–V
 - [ ] Estado vazio e estado de erro entram na evidência quando a spec os cita.
 - [ ] Nenhum número de métrica é inventado. Se o painel não separa o custo, o registro diz isso.
 - [ ] Texto de interface da v1: [idioma e tom que você escolher]
-- [ ] Acessibilidade mínima da v1: [o que você exige no primeiro corte]
+- [ ] Acessibilidade mínima da v1: WCAG 2.2 AA (edite se quiser outro nível)
 
 ## Out of scope (edit)
 
 <!-- EDITAR: lista do que a fábrica não faz nesta fase. -->
 
-- Construir o Fashion Retail App antes de uma spec de produto aprovada.
+- Construir o Fashion Retail App antes de uma spec de produto aprovada e de uma ux-spec aceita.
 - Automação de deploy e de monitoramento (os papéis existem; os gatilhos, não).
 - Escolher stack, loja de apps ou fornecedor de pagamento dentro desta constituição. Isso nasce na spec técnica, quando você já tiver aprovado o comportamento.
 
@@ -84,4 +86,4 @@ Edite este bloco quando quiser apertar ou afrouxar a barra. Os princípios I–V
 - **Quem ratifica.** A pessoa product owner. Agente não ratifica a constituição.
 - **Templates.** Se um princípio novo mudar o que a spec precisa conter, o template em `.specify/templates/` muda no mesmo pull request.
 
-**Version**: 0.1.0 | **Ratified**: 2026-11-21 (rascunho; troque esta data quando você adotar o texto) | **Last Amended**: 2026-11-21
+**Version**: 0.2.0 | **Ratified**: 2026-11-21 (rascunho; troque esta data quando você adotar o texto) | **Last Amended**: 2026-11-23

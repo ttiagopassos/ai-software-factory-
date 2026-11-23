@@ -7,8 +7,9 @@ O modelo de cada papel está em [`config.yaml`](config.yaml).
 | Arquivo | Papel | Modelo sugerido |
 | --- | --- | --- |
 | [triage.md](agents/triage.md) | Classifica a issue | Grok (autor) |
-| [spec-writer.md](agents/spec-writer.md) | Escreve as duas specs | Grok (autor) |
-| [spec-critic.md](agents/spec-critic.md) | Acha decisões em aberto | Outro provedor (juiz) |
+| [spec-writer.md](agents/spec-writer.md) | Escreve a spec de produto e, depois da UX, a técnica | Grok (autor) |
+| [spec-critic.md](agents/spec-critic.md) | Acha decisões em aberto na spec de produto | Outro provedor (juiz) |
+| [ux.md](agents/ux.md) | Desenha a experiência e prepara o handoff | Grok 4.7 (autor). Revisão: outro provedor |
 | [implementer.md](agents/implementer.md) | Implementa a spec aprovada | Grok (autor) |
 | [reviewer.md](agents/reviewer.md) | Revisa o código | Outro provedor (juiz) |
 | [verifier.md](agents/verifier.md) | Prova com testes e evidência visível | Outro provedor (juiz) |

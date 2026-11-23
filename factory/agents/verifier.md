@@ -13,6 +13,7 @@ A issue está com `review` e o reviewer já comentou o pull request de código.
 ## O que lê
 
 - A spec de produto, em especial cenários de aceite e critérios de sucesso
+- A ux-spec, em especial fluxos e os estados vazio, carregando, erro e sucesso
 - A seção de verificação da spec técnica
 - O pull request e a revisão
 

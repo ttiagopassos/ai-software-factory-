@@ -15,7 +15,7 @@ A issue está com `implementation-pr` e o pull request de código está aberto.
 ## O que lê
 
 - O diff do pull request
-- `spec.md` e `plan.md` da entrega
+- `spec.md`, `ux-spec.md` e `plan.md` da entrega
 - `.specify/memory/constitution.md`
 - Os testes incluídos no PR
 
@@ -23,7 +23,8 @@ A issue está com `implementation-pr` e o pull request de código está aberto.
 
 Uma revisão no pull request, em português, com achados objetivos:
 
-- Comportamento da spec que o diff não cobre
+- Comportamento da spec de produto ou da ux-spec que o diff não cobre
+- Tela, estado ou microcopy que a ux-spec pediu e o diff não fez, ou o contrário
 - Comportamento que o diff adiciona e a spec não pediu
 - Risco de segurança, segredo exposto ou material de terceiros que não deveria estar ali
 - Teste que falta para um requisito `FR-` ou `SC-`

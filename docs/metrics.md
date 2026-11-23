@@ -2,17 +2,18 @@
 
 Quatro números para você ver se a fábrica está ficando mais barata, mais autônoma e mais segura. Preencha à mão. Não invente valor: se o painel do provedor não separar a conta, escreva "não separado" e use o custo do período dividido pelo número de PRs.
 
-Um PR é um pull request: o pedido que incorpora uma alteração. Conte PRs de spec e PRs de código. Se quiser olhar só código, filtre a coluna Tipo.
+Um PR é um pull request: o pedido que incorpora uma alteração. Conte PRs de spec, de UX e de código. Se quiser olhar só código, filtre a coluna Tipo.
 
 ## Definições
 
-**Custo por PR.** Soma, em dólares, do que os modelos gastaram naquela entrega (triagem, spec, crítica, implementação, revisão, verificação). Os painéis da xAI e do provedor juiz mostram o consumo. Some os dois. Se você anotar em reais, mantenha a mesma moeda em todas as linhas e escreva qual é no topo da tabela.
+**Custo por PR.** Soma, em dólares, do que os modelos gastaram naquela entrega (triagem, spec, crítica, UX, revisão da UX, implementação, revisão, verificação). Os painéis da xAI e do provedor juiz mostram o consumo. Some os dois. Se você anotar em reais, mantenha a mesma moeda em todas as linhas e escreva qual é no topo da tabela. Um pull request de UX entra na tabela com tipo `ux`, para o desenho não sumir dentro do custo do código.
 
 **Interações humanas por PR.** Quantas vezes uma pessoa precisou agir. Conte cada um destes como 1:
 
 - comentário seu numa issue ou num PR
 - revisão sua enviada no GitHub
-- mudança de rótulo feita por você
+- mudança de rótulo feita por você, inclusive `ready-for-ux` e `ready-to-implement`
+- revisão do designer, se houver, e o ato de colar ou dispensar o Figma
 - pedido de ajuste
 - o merge
 
@@ -31,7 +32,7 @@ Copie a linha em branco e preencha. A primeira linha é exemplo, com números in
 | EXEMPLO — apagar | código | #0 | 2026-01-01 | 2026-01-03 | 2 dias | 4,50 | 3 | não | Números fictícios, só para mostrar o formato |
 |  |  |  |  |  |  |  |  |  |  |
 
-Tipo: `spec` ou `código`.
+Tipo: `spec`, `ux` ou `código`.
 
 ## Fechamento do período
 
