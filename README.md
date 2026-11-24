@@ -156,13 +156,15 @@ Se a mudança também aparecer no navegador, o PR traz um segundo link, o previe
 
 Um QR code de sessão ao vivo (`npx expo start`) só funciona enquanto o agente deixou essa sessão ligada. Por isso o padrão do PR é o link publicado. Publicar esse link pede o segredo `EXPO_TOKEN`, que o Tiago cadastra. Sem esse cadastro, o PR avisa e o link ainda não existe.
 
+Quando o pull request mexe em `apps/vitrine`, o workflow **Preview da vitrine** publica esse QR sozinho e comenta no PR. Ninguém precisa disparar na mão. Se o segredo não estiver disponível (por exemplo, num pull request que veio de um fork), o mesmo comentário avisa e o preview não sai.
+
 ## Pré-requisitos que o Tiago cadastra
 
 Estes nomes são o que o ambiente precisa. O valor fica fora do git, fora da spec e fora do pull request. Este repositório não cria nenhum deles.
 
 | Nome | Para que serve | Onde cadastrar |
 | --- | --- | --- |
-| `EXPO_TOKEN` | O agente publica o preview (EAS Update) e o PR ganha o link e o QR code que abrem no Expo Go | Criar o token em [expo.dev/settings/access-tokens](https://expo.dev/settings/access-tokens). Guardar no cofre de segredos do ambiente dos agentes (Cursor ou GitHub Actions) |
+| `EXPO_TOKEN` | O workflow Preview da vitrine publica o preview (EAS Update) e comenta no PR o link e o QR code que abrem no Expo Go | Criar o token em [expo.dev/settings/access-tokens](https://expo.dev/settings/access-tokens). Guardar como segredo de Actions do repositório, com esse nome |
 | `BROWSERSTACK_USERNAME` | O verifier abre a versão em aparelho físico | Conexão BrowserStack do Cursor, ou o mesmo cofre de segredos. O usuário da conta está em [browserstack.com](https://www.browserstack.com/) |
 | `BROWSERSTACK_ACCESS_KEY` | A chave que acompanha o usuário acima | O mesmo lugar. A chave aparece nas configurações da conta BrowserStack |
 

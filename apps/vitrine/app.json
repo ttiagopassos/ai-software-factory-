@@ -2,8 +2,12 @@
   "expo": {
     "name": "Fashion Retail App",
     "slug": "vitrine",
+    "owner": "ttiagopassos",
     "scheme": "vitrine",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
