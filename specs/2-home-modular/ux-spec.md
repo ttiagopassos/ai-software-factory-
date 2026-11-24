@@ -22,7 +22,7 @@ Referência permitida: comportamento observável publicamente em apps de varejo 
 
 Este desenho cobre a home modular no telefone, em retrato, em pt-BR, e os dois destinos simples que a spec de produto pede: a PDP simples e a PLP simples. Faixa informativa e destaque de coleção ficam descritos para o próximo corte e fora do aceite desta issue. A spec técnica (`plan.md`) e o código ficam fora deste arquivo.
 
-O tom das frases é direto: diz o que aconteceu e o que fazer agora. A constituição ainda não fecha o tom; a pergunta 6 pede confirmação.
+O tom das frases é direto: diz o que aconteceu e o que fazer agora. Tiago manteve esse tom em 24/11/2026.
 
 ## Personas e jobs-to-be-done
 
@@ -63,7 +63,7 @@ Padrões vistos em material público de apps de varejo de moda, no celular, em r
 - **Busca por texto no header.** O ícone entra. A tela de busca fica fora: o toque abre o placeholder "Em breve".
 - **Filtro, ordenação, avaliação e prova social na home.** Ficam de fora. A spec não pede.
 - **Folha de filtros na PLP.** Fica de fora. A PLP deste corte é título e grade.
-- **Sacola com quantidade e checkout em passos.** Ficam de fora deste corte. O botão de sacola existe na PDP simples; o efeito do toque está em aberto (pergunta 1).
+- **Sacola com quantidade e checkout em passos.** A tela de sacola e o checkout ficam de fora. O toque em "Adicionar à sacola" avisa e soma no contador da aba, sem abrir tela.
 
 ## Fluxos
 
@@ -84,9 +84,12 @@ flowchart TD
   plp --> home
   home --> otherTab["Toque numa aba que nao e Inicio"]
   otherTab --> stay["Continua na home e avisa Em breve"]
+  pdp --> addBag["Toque em Adicionar a sacola"]
+  addBag --> noted["Aviso Adicionado a sacola e badge na aba"]
+  noted --> pdp
 ```
 
-A volta de um destino usa o controle Voltar do app ou o voltar do Android. A home recupera a rolagem vertical e a posição horizontal de cada carrossel. A PLP recupera a própria rolagem quando a pessoa volta da PDP.
+A volta de um destino usa o controle Voltar do app ou o voltar do Android. A home recupera a rolagem vertical e a posição horizontal de cada carrossel. A PLP recupera a própria rolagem quando a pessoa volta da PDP. Ir até a peça e voltar é a mesma visita. Uma visita nova só começa depois de 30 minutos sem toque, rolagem ou movimento de foco.
 
 ### Fluxos de erro
 
@@ -124,7 +127,7 @@ Config que não pode ser usada não cai neste erro visual. Com um layout válido
 | Home rolada | O mesmo vazio da home. | O header some ao descer mesmo durante o skeleton. | O mesmo erro da home. O header, se a pessoa sobe, volta por cima do erro do módulo. | Header oculto ao descer e de volta ao subir. A faixa promocional rola com a página. |
 | Placeholder Em breve | Não se aplica: a tela só existe para dizer que a busca ainda não está aqui. | Não se aplica: não há consulta. | Não se aplica: não há pedido de rede. | O texto "Em breve" e o controle Voltar. |
 | PLP simples | "Nenhuma peça por aqui." e Voltar. O título da coleção ou da categoria continua. | Grade de skeletons de card. | "Não foi possível carregar as peças." e "Tentar de novo". | Título e grade de duas colunas, sem filtro. |
-| PDP simples | Não se aplica: sem peça resolvida, a pessoa vê carregando ou erro, e não uma PDP vazia. | Skeleton da foto, do nome e do preço. O Voltar já está na tela. | "Não foi possível abrir esta peça." e "Tentar de novo". | Foto, nome, preço, favorito e "Adicionar à sacola". |
+| PDP simples | Não se aplica: sem peça resolvida, a pessoa vê carregando ou erro, e não uma PDP vazia. | Skeleton da foto, do nome e do preço. O Voltar já está na tela. | "Não foi possível abrir esta peça." e "Tentar de novo". | Foto, nome, preço, favorito e "Adicionar à sacola". O toque avisa "Adicionado à sacola" e soma 1 na aba Sacola. |
 
 ### Estados transversais
 
@@ -134,13 +137,15 @@ Config que não pode ser usada não cai neste erro visual. Com um layout válido
 | Offline sem conteúdo salvo | Home na primeira abertura sem cache | Tela de erro com "Tentar de novo". Sem grade inventada. |
 | Imagem quebrada | Card, banner, atalho, slide e foto da PDP | Placeholder neutro na proporção prevista. Com destino válido, o alvo continua abrindo. |
 | Contador expirado | Faixa promocional | A faixa sai na hora, com a home aberta ou já na abertura. Não fica texto, zero ou espaço vazio no lugar. |
+| Favorito gravado | Card e PDP | O coração marcado continua assim depois de fechar e abrir o app. O mesmo vale ao desmarcar. |
+| Peça adicionada | PDP e aba Sacola | Aviso "Adicionado à sacola" na PDP. A aba Sacola mostra o número e não abre tela. |
 | Destino ausente | Qualquer alvo opcional | O controle de navegação fica de fora. Sem mensagem. |
 | Destino inválido | Qualquer alvo publicado com destino inválido | O alvo não é clicável. Sem mensagem. O app registra o erro. |
 | Tipo desconhecido, sem id, sem tipo, visibilidade desligada, versão mínima maior, fora da vigência | Zona modular | O módulo não ocupa espaço. Os outros seguem. |
 
 ## Navegação
 
-A barra inferior fica fixa: Início, Categorias, Favoritos, Sacola, Conta, nessa ordem. Início é a aba ativa. O toque nas outras quatro mantém a home, mantém Início ativo e mostra o aviso "Em breve". Nenhuma delas abre tela.
+A barra inferior fica fixa na home, na PLP e na PDP: Início, Categorias, Favoritos, Sacola, Conta, nessa ordem. Início continua a aba ativa, porque a PLP e a PDP fazem parte desse fluxo. O toque nas outras quatro não abre tela e mostra o aviso "Em breve", na tela em que a pessoa já está. O toque em Início, a partir da PLP ou da PDP, devolve a home no ponto salvo.
 
 | Origem | Toque | Destino |
 | --- | --- | --- |
@@ -149,14 +154,16 @@ A barra inferior fica fixa: Início, Categorias, Favoritos, Sacola, Conta, nessa
 | Atalho, slide do hero, banner, faixa promocional, "Ver tudo" ou CTA de coleção, com destino válido | O alvo | PLP simples |
 | Card, banner ou slide sem destino | O alvo | Permanece. Sem mensagem. |
 | Alvo com destino inválido | O alvo | Não há ação de toque. Sem mensagem. |
-| Favorito | O coração | Permanece na tela e alterna o estado visual. |
-| Aba que não é Início | A aba | Permanece na home. Aviso "Em breve". |
+| Favorito | O coração | Permanece na tela e alterna o estado. O estado fica no aparelho. |
+| PDP | Adicionar à sacola | Permanece na PDP. Aviso "Adicionado à sacola". A aba Sacola soma 1. |
+| Aba que não é Início | A aba | Permanece na tela atual. Aviso "Em breve". |
+| PLP ou PDP | Início | Home, com a rolagem salva. |
 | PLP | Card com destino válido | PDP simples |
 | PLP ou PDP ou placeholder | Voltar, ou o voltar do Android | A tela anterior. A home restaura rolagem e carrosséis. |
 
 Abrir a PDP a partir da PLP e voltar devolve a PLP no mesmo ponto da grade. Voltar de novo devolve a home no ponto salvo. O voltar do Android no topo da home entrega o gesto ao sistema.
 
-Um layout publicado no meio da visita não troca o que está na tela. A ordem nova entra ao reabrir o app ou quando o puxar para atualizar termina com sucesso. Nesse sucesso, a home volta ao topo e a visita de medição recomeça. Se a atualização falha, a home que já estava na tela continua, no mesmo ponto.
+Um layout publicado no meio da visita não troca o que está na tela. A ordem nova entra ao reabrir o app ou quando o puxar para atualizar termina com sucesso. Nesse sucesso, a home volta ao topo. A visita de medição não recomeça por causa disso: ela só recomeça depois de 30 minutos sem interação. Se a atualização falha, a home que já estava na tela continua, no mesmo ponto.
 
 ## Comportamento dos módulos
 
@@ -214,7 +221,7 @@ Título opcional. Fonte vazia: o módulo inteiro, inclusive o título e o "Ver t
 
 O card compacto mostra imagem 3:4, nome em até duas linhas, preço e favorito. Sem "Adicionar à sacola". Preço em BRL, no formato `R$ 199,90` (`R$ 1.299,90` quando há milhar). Com desconto publicado, o preço original fica riscado e o percentual publicado aparece como `−20%`. O risco e o percentual carregam a oferta; a cor não é o único sinal.
 
-O coração tem alvo de 48 dp e não dispara a abertura da PDP. O restante do card, com destino válido, abre a PDP simples.
+O coração tem alvo de 48 dp e não dispara a abertura da PDP. O restante do card, com destino válido, abre a PDP simples. O estado do coração fica no aparelho, ligado ao `product_id`. Fechar o app e abrir de novo mostra o mesmo estado no card da home, no card da PLP e na PDP. Desmarcar também fica gravado. A aba Favoritos continua sem tela. O toque funciona com ou sem rede, porque não há pedido para um servidor.
 
 Carrossel sem pontos e sem setas. O peek de 20% continua sendo o sinal de que a linha segue. Se a linha não cabe na largura, a linha do título inclui "Anterior" e "Próximo", botões de texto com 48 dp: é o toque único que substitui o arrasto, sem desenhar seta nem ponto sobre o card. No início, "Anterior" fica desabilitado. No fim, "Próximo" fica desabilitado. Se tudo cabe, os dois ficam de fora. O foco num card traz o card inteiro para a área visível.
 
@@ -232,7 +239,7 @@ Fora do aceite desta issue. Quando for construída: uma linha, excesso truncado,
 
 ### Destaque de coleção *(próximo corte, Could)*
 
-Fora do aceite desta issue. Quando for construído: texto, CTA e carrossel de imagens, com peek de 20%, sem pontos e sem setas, e com "Anterior" e "Próximo" quando a linha transborda, quando há de duas a seis imagens utilizáveis. O CTA com destino válido abre a PLP simples. O contador aparece junto do texto quando está configurado. Sem imagens utilizáveis, o módulo inteiro, com o título, fica de fora. Uma única imagem, e o que o contador faz ao chegar a zero, estão na pergunta 7.
+Fora do aceite desta issue. Quando for construído: texto, CTA e as imagens, com peek de 20% quando há duas ou mais, sem pontos e sem setas, e com "Anterior" e "Próximo" quando a linha transborda. Uma imagem utilizável já mostra o bloco por inteiro, com essa imagem, sem peek. De uma a seis imagens seguem essa regra. Sem imagens utilizáveis, o módulo inteiro, com o título, fica de fora. O CTA com destino válido abre a PLP simples. O contador aparece junto do texto quando está configurado e dentro do prazo. No instante final, só o contador sai, sem "00:00:00" e sem outra frase. O texto, as imagens e o CTA permanecem. O relógio é o da config, como na faixa promocional.
 
 ### Aparição, vazio e falha de fonte
 
@@ -274,9 +281,11 @@ Foto é um retângulo. A imagem final é original, licenciada para este uso, ou 
 | |            banner            | |
 | +------------------------------+ |
 | Inicio Categorias Favoritos      |
-| Sacola Conta                     |
+| Sacola 2   Conta                 |
 +----------------------------------+
 ```
+
+O número na aba Sacola só aparece quando há pelo menos uma peça adicionada. O exemplo acima usa 2.
 
 **Hierarquia:** 1. faixa promocional, quando ativa 2. header 3. hero 4. módulos, na ordem publicada 5. barra inferior
 
@@ -292,6 +301,7 @@ Foto é um retângulo. A imagem final é original, licenciada para este uso, ou 
 | Carrossel | Anterior |
 | Carrossel | Próximo |
 | Abas | Início, Categorias, Favoritos, Sacola, Conta |
+| Aba Sacola com peças | Sacola, {n} peças |
 | Aviso de offline | Sem conexão. Mostrando a última versão salva no aparelho. |
 | Aba inativa | Em breve |
 | Atualização | Atualizando a home… |
@@ -410,6 +420,8 @@ Não há campo de texto. A frase é a que a spec de produto fixou para o placeho
 | | Nome | | Nome |                |
 | | preco| | preco|                |
 | +------+ +------+                |
+| Inicio Categorias Favoritos      |
+| Sacola 2   Conta                 |
 +----------------------------------+
 ```
 
@@ -442,12 +454,15 @@ O título visível é o nome publicado da categoria ou da coleção. No vazio e 
 | R$ 199,90                        |
 | R$ 249,90            -20%        |
 | [ Adicionar a sacola ]           |
+| Adicionado a sacola              |
+| Inicio Categorias Favoritos      |
+| Sacola 1   Conta                 |
 +----------------------------------+
 ```
 
-**Hierarquia:** 1. foto 2. nome 3. preço 4. favorito 5. adicionar à sacola
+**Hierarquia:** 1. foto 2. nome 3. preço 4. favorito 5. adicionar à sacola 6. o aviso e o número na aba
 
-O preço riscado e o percentual só entram quando o item traz desconto. O efeito do botão primário está na pergunta 1. O botão está na tela porque a spec de produto o exige na PDP simples.
+O preço riscado e o percentual só entram quando o item traz desconto. O toque em "Adicionar à sacola" não muda de tela. O aviso "Adicionado à sacola" aparece acima da barra, por 4 segundos, sem cobrir o botão e sem levar o foco. Cada toque soma 1, inclusive na mesma peça. Com zero peças, a aba não mostra número. Depois do toque, o número continua na home, na PLP e na PDP. O toque também funciona offline. O leitor de tela anuncia o aviso uma vez e o novo total na aba, "Sacola, 1 peça" ou "Sacola, {n} peças". Acima de 99, a aba mostra `99+` e o anúncio usa o total inteiro.
 
 **Microcopy desta tela**
 
@@ -457,6 +472,7 @@ O preço riscado e o percentual só entram quando o item traz desconto. O efeito
 | Favorito | Favoritar |
 | Favorito marcado | Desmarcar favorito |
 | Botão primário | Adicionar à sacola |
+| Aviso | Adicionado à sacola |
 | Erro | Não foi possível abrir esta peça. |
 | Ação do erro | Tentar de novo |
 | Carregando | Carregando a peça |
@@ -471,7 +487,7 @@ Antes do instante final a faixa está no topo. No instante final ela deixa de ex
 
 ## Microcopy
 
-Tom proposto: frase curta, em pt-BR, sem urgência inventada e sem culpar a pessoa. Confirmação na pergunta 6.
+Tom fechado por Tiago em 24/11/2026: frase curta, em pt-BR, sem urgência inventada e sem culpar a pessoa.
 
 | ID | Onde | Texto |
 | --- | --- | --- |
@@ -499,6 +515,8 @@ Tom proposto: frase curta, em pt-BR, sem urgência inventada e sem culpar a pess
 | MC-022 | PDP / favorito | Favoritar |
 | MC-023 | PDP e card / favorito marcado | Desmarcar favorito |
 | MC-024 | PDP / botão | Adicionar à sacola |
+| MC-032 | PDP / aviso | Adicionado à sacola |
+| MC-033 | Aba Sacola com peças | Sacola, {n} peças |
 | MC-025 | PDP / erro | Não foi possível abrir esta peça. |
 | MC-026 | PDP / carregando | Carregando a peça |
 | MC-027 | Card / desconto, leitor de tela | de {preço original} por {preço atual}, {percentual} de desconto |
@@ -507,7 +525,7 @@ Tom proposto: frase curta, em pt-BR, sem urgência inventada e sem culpar a pess
 | MC-030 | Ponto do hero | Slide {n} de {total} |
 | MC-031 | Ponto ativo | Slide {n} de {total}, atual |
 
-MC-024 está na tela. O que o toque faz espera a pergunta 1. Nenhuma frase de confirmação de sacola entra antes dessa resposta.
+MC-024 e MC-032 valem juntos. O toque não abre a sacola. MC-033 é o nome acessível da aba quando o número é maior que zero. Com uma peça, a fala usa "1 peça".
 
 ## Acessibilidade
 
@@ -515,7 +533,7 @@ Checklist deste corte, alinhado a WCAG 2.2 AA. O alvo deste produto é 48 dp, ac
 
 - [ ] **1.4.3 Contraste.** Texto `#1C1C1C` sobre `#FFFFFF` e sobre o aviso `#F3EFE4`. Preço, nome, abas, "Ver tudo", "Tentar de novo" e "Adicionar à sacola" com pelo menos 4,5:1. Texto secundário `#5C5C5C` com pelo menos 4,5:1. O percentual `#8E1B2C` sobre `#FFFFFF` com pelo menos 4,5:1. O designer pode trocar o hexadecimal se a razão se mantiver.
 - [ ] **1.4.11 Contraste não textual.** Anel de foco `#1C1C1C` de 2 dp, ponto ativo do hero e borda do aviso de offline com pelo menos 3:1 contra a superfície adjacente.
-- [ ] **1.4.1 Uso de cor.** Desconto usa risco e `−20%`, além da cor. Erro e offline usam ícone e frase. Aba ativa usa o estado selecionado, peso do rótulo e indicador, além da cor. Ponto ativo do hero é pílula; os demais são círculos. Favorito marcado muda o contorno para preenchido e o nome acessível.
+- [ ] **1.4.1 Uso de cor.** Desconto usa risco e `−20%`, além da cor. Erro e offline usam ícone e frase. Aba ativa usa o estado selecionado, peso do rótulo e indicador, além da cor. Ponto ativo do hero é pílula; os demais são círculos. Favorito marcado muda o contorno para preenchido e o nome acessível. O contador da Sacola é um número, não só uma cor.
 - [ ] **1.1.1 e 4.1.2 Nome acessível.** Busca se chama "Busca". Cada aba se chama pelo rótulo visível. Card é um botão cujo nome junta MC-028 e, com desconto, MC-027. A imagem do card não é um foco separado. Banner e slide expõem o texto alternativo publicado. Favorito se chama "Favoritar {nome}" ou "Desmarcar favorito {nome}". "Ver tudo", "Anterior", "Próximo", "Voltar" e "Tentar de novo" têm esses nomes. Ícone decorativo do placeholder não tem nome.
 - [ ] **1.3.2 e 2.4.3 Ordem.** A ordem de foco segue a ordem visual descrita em cada wireframe. Dentro do card, o foco vai primeiro ao botão da peça e depois ao favorito, mesmo com o coração sobre a foto, para a ação principal vir na frente. Os dois ficam no mesmo grupo.
 - [ ] **2.4.6 Rótulos.** O título da PLP descreve a coleção ou a categoria. O nome da peça é o título da PDP. "Fashion Retail App" é o título da home.
@@ -531,11 +549,11 @@ Checklist deste corte, alinhado a WCAG 2.2 AA. O alvo deste produto é 48 dp, ac
 - [ ] **3.3.1 Erro.** Este corte não tem formulário. O erro de rede aponta a frase e o botão na própria região: home inteira, um módulo, PLP ou PDP.
 - [ ] **3.3.7 Redigitar.** Este corte não pede dado. Nada é pedido de novo.
 - [ ] **3.3.8 Autenticação.** Este corte não tem entrada em conta.
-- [ ] **4.1.3 Status.** "Carregando a home", "Atualizando a home…", o aviso de offline, "Em breve" da aba e o erro de atualização são anunciados sem mover o foco para longe do que a pessoa está fazendo. O aviso de offline permanece enquanto a condição for verdadeira.
+- [ ] **4.1.3 Status.** "Carregando a home", "Atualizando a home…", o aviso de offline, "Em breve" da aba, "Adicionado à sacola" e o erro de atualização são anunciados sem mover o foco para longe do que a pessoa está fazendo. O aviso de offline permanece enquanto a condição for verdadeira. O aviso da sacola é anunciado uma vez por toque.
 
 ## Heurísticas de Nielsen
 
-- [ ] **1. Visibilidade do status.** Skeleton no formato do módulo, "Carregando a home", "Atualizando a home…", aviso de offline persistente, aba Início marcada, ponto ativo do hero em pílula, coração preenchido quando marcado.
+- [ ] **1. Visibilidade do status.** Skeleton no formato do módulo, "Carregando a home", "Atualizando a home…", aviso de offline persistente, aba Início marcada, ponto ativo do hero em pílula, coração preenchido quando marcado, aviso "Adicionado à sacola" e o número na aba Sacola.
 - [ ] **2. Mundo real.** "Peça", "coleção", "favorito", "sacola", "conta". Preço em reais. Sem `module_id`, nome de tipo ou TTL na tela.
 - [ ] **3. Controle e liberdade.** Voltar da PDP, da PLP e do placeholder. Desmarcar favorito. O header volta ao subir. A aba inativa não leva a pessoa para outra tela.
 - [ ] **4. Consistência.** "Sacola" no botão e na aba. "Favoritar" e "Desmarcar favorito" no card e na PDP. "Ver tudo" na vitrine. "Tentar de novo" em todo erro de rede. "Em breve" na busca e nas abas inativas.
@@ -550,22 +568,28 @@ Checklist deste corte, alinhado a WCAG 2.2 AA. O alvo deste produto é 48 dp, ac
 
 A ferramenta que recebe os eventos fica para a spec técnica. Os identificadores abaixo são o contrato para o teste. A pessoa não vê esses eventos na interface.
 
-A fronteira da visualização está na pergunta 3. Os dois efeitos estão lá, e a tela é a mesma nos dois. Enquanto a pergunta estiver aberta, o teste usa o efeito A: a visita começa quando a home entra na tela e continua na ida à PDP, à PLP ou ao placeholder e na volta, então a impressão não dispara de novo. Puxar para atualizar com sucesso, ou abrir a home de novo depois que ela saiu da memória, começa outra visualização nos dois efeitos. Se a resposta for o efeito B, a volta também começa outra visualização.
+Uma visita começa quando a pessoa abre a home, ou quando volta a interagir depois de 30 minutos sem toque, rolagem ou movimento de foco. Ir à PDP, à PLP ou ao placeholder e voltar continua a mesma visita, e a impressão não dispara de novo. Fechar e abrir o app, ou puxar para atualizar, também continuam a mesma visita se os 30 minutos ainda não passaram. O tempo conta com o app em segundo plano. Depois dos 30 minutos, a próxima interação abre outra visita e as impressões podem disparar de novo.
 
 Impressão só conta conteúdo resolvido. Skeleton não dispara impressão.
 
 | Evento | Quando dispara | Propriedades |
 | --- | --- | --- |
 | `home_module_impression` | Pelo menos metade da área do módulo fica visível por 1 segundo contínuo. Uma vez por visualização. | `module_id`, `type`, `position`. Na vitrine, `layout` com `grid` ou `carousel`. |
-| `home_module_click` | Toque num item ou num CTA do módulo. | `module_id`, `type`, `position`. Se o alvo é item, `item_position` começando em 1. Na vitrine, `layout`. |
-| `home_item_impression` | Pelo menos metade de um card do carrossel da vitrine fica visível por 1 segundo. Uma vez por card por visualização. | `module_id`, `layout`, `item_position`, `item_id` do catálogo de exemplo. |
+| `home_module_click` | Toque num item ou num CTA do módulo. | `module_id`, `type`, `position`. Se o alvo é item, `item_position` começando em 1 e `product_id` do catálogo de exemplo. Na vitrine, `layout`. |
+| `home_item_impression` | Pelo menos metade de um card do carrossel da vitrine fica visível por 1 segundo. Uma vez por card por visualização. | `module_id`, `layout`, `item_position`, `product_id` do catálogo de exemplo. |
+| `home_hero_impression` | Pelo menos metade do slide visível fica na tela por 1 segundo. Uma vez por slide por visita. | `area` = `hero`, `slide_id`, `slide_position` começando em 1. |
+| `home_hero_click` | Toque num slide com destino válido. | `area` = `hero`, `slide_id`, `slide_position`. |
+| `home_promo_impression` | Pelo menos metade da faixa fica visível por 1 segundo. Uma vez por visita. | `area` = `promo_strip`. |
+| `home_promo_click` | Toque na faixa com destino válido. | `area` = `promo_strip`. |
+| `home_search_impression` | Pelo menos metade do botão Busca fica visível por 1 segundo. Uma vez por visita. | `area` = `search`. |
+| `home_search_click` | Toque em Busca, quando o placeholder abre. | `area` = `search`. |
 | `home_module_omitted` | Módulo de um tipo que esta versão não implementa. | `module_id`, `type`, `reason` = `unknown_type`. |
 | `home_config_warning` | `layout` da vitrine com valor que não é `grid` nem `carousel`. | `module_id`, campo, valor recebido, valor usado (`grid`). |
 | `home_destination_error` | Destino inválido. | `module_id` quando houver, referência de destino publicada, `reason` = `invalid_destination`. |
 
-`position` é a ordem visível de cima para baixo, depois dos filtros, começando em 1. Não é o número de ordem do JSON. Hero, faixa, header e abas não entram nessa contagem: a spec fecha o evento dos módulos. A pergunta 5 pergunta se a estrutura fixa também deve emitir clique.
+`position` dos módulos é a ordem visível de cima para baixo, depois dos filtros, começando em 1. Não é o número de ordem do JSON. Hero, faixa e Busca não entram nessa contagem. Eles usam `area`, e o hero também usa a posição do slide.
 
-O clique da spec não exige `item_id`. A impressão do card exige. A pergunta 4 pergunta se o clique do card também carrega `item_id`.
+`product_id` é o identificador da peça no catálogo de exemplo. O clique no card e a impressão do card no carrossel levam o mesmo valor. "Ver tudo", banner, atalho, faixa, slide e Busca não levam `product_id`. Destino inválido não dispara clique; segue em `home_destination_error`.
 
 O relógio de 1 segundo zera se a área visível cai abaixo da metade. A metade é a interseção do módulo, ou do card, com a viewport livre, descontando a barra inferior e o header quando ele está por cima.
 
@@ -584,20 +608,32 @@ Estes critérios cobrem o Must e o Should da spec de produto. Faixa informativa 
 9. **Given** o item traz desconto, **When** o card aparece, **Then** o preço original está riscado e o percentual aparece como texto `−20%`.
 10. **Given** a faixa está ativa, **When** um segundo passa no relógio da config, **Then** o contador muda. **When** o instante final chega, **Then** a faixa sai sem texto no lugar e sem recarregar a home. **When** o instante já passou na abertura, **Then** a faixa não é pintada.
 11. **Given** o hero tem dois ou mais slides, redução de movimento desligada e leitor de tela inativo, **When** ninguém interage, **Then** o slide troca a cada 5 segundos e os pontos indicam a posição. **When** a pessoa toca, arrasta ou foca o hero, **Then** o avanço pausa e só retoma 8 segundos depois, nas mesmas condições. Com leitor de tela ou redução de movimento, o hero não avança sozinho.
-12. **Given** a pessoa toca um card com destino válido, **When** o toque acontece, **Then** a PDP simples mostra imagem, nome, preço, favorito e "Adicionar à sacola". **Given** ela toca um atalho, slide, banner, faixa ou "Ver tudo" com destino válido, **When** o toque acontece, **Then** a PLP simples mostra o título e a grade, sem filtro.
-13. **Given** a pessoa rolou a home e moveu um carrossel, **When** ela abre um destino e volta pelo app ou pelo Android, **Then** a rolagem vertical e a posição horizontal daquele `module_id` estão iguais.
-14. **Given** o aparelho está offline e há conteúdo salvo, **When** a home abre, **Then** o conteúdo aparece com MC-007. **Given** não há conteúdo salvo, **When** a home abre, **Then** aparecem MC-008, MC-009 e "Tentar de novo".
-15. **Given** a fonte do sistema está em 200% e o TalkBack está ativo, **When** a pessoa percorre um card do carrossel, **Then** o anúncio inclui posição, nome e preço, o foco não fica atrás do header nem da barra, e "Próximo" leva ao card seguinte com um toque. Todo alvo citado no critério 2.5.8 mede pelo menos 48 dp.
+12. **Given** a pessoa toca um card com destino válido, **When** o toque acontece, **Then** a PDP simples mostra imagem, nome, preço, favorito, "Adicionar à sacola" e a barra inferior. **Given** ela toca "Adicionar à sacola", **When** o toque acontece, **Then** a PDP permanece, aparece "Adicionado à sacola" e a aba Sacola mostra um número uma unidade maior. **Given** ela toca um atalho, slide, banner, faixa ou "Ver tudo" com destino válido, **When** o toque acontece, **Then** a PLP simples mostra o título e a grade, sem filtro.
+13. **Given** a pessoa marcou um favorito, **When** ela fecha o app e abre de novo, **Then** o coração continua marcado na home, na PLP e na PDP. **Given** ela tocou em "Adicionar à sacola", **When** ela volta à home sem fechar o fluxo, **Then** a aba Sacola mostra o número somado e a tela da sacola não abre.
+14. **Given** a pessoa rolou a home e moveu um carrossel, **When** ela abre um destino e volta pelo app ou pelo Android, **Then** a rolagem vertical e a posição horizontal daquele `module_id` estão iguais.
+15. **Given** o aparelho está offline e há conteúdo salvo, **When** a home abre, **Then** o conteúdo aparece com MC-007. **Given** não há conteúdo salvo, **When** a home abre, **Then** aparecem MC-008, MC-009 e "Tentar de novo".
+16. **Given** a fonte do sistema está em 200% e o TalkBack está ativo, **When** a pessoa percorre um card do carrossel, **Then** o anúncio inclui posição, nome e preço, o foco não fica atrás do header nem da barra, e "Próximo" leva ao card seguinte com um toque. Todo alvo citado no critério 2.5.8 mede pelo menos 48 dp. O aviso "Adicionado à sacola" é falado, e a aba Sacola anuncia o número.
 
 ## Perguntas em aberto
 
-- NEEDS CLARIFICATION: o que o toque em "Adicionar à sacola" faz na PDP simples? A aba Sacola não abre tela neste corte. Efeito A: a PDP mostra "Peça guardada na sacola." e não abre outra tela. Efeito B: o toque abre o mesmo placeholder "Em breve" da busca. Efeito C: o botão fica visível e o toque não tem efeito neste corte. O desenho não escolhe. Nenhuma dessas frases, fora o rótulo do botão, está no microcopy fechado.
-- NEEDS CLARIFICATION: o favorito precisa sobreviver ao fechar o app neste corte? Efeito A: o coração alterna só enquanto a home está na memória e volta ao estado inicial na próxima abertura. Efeito B: o estado fica no aparelho e o coração continua marcado. Os dois efeitos mantêm a aba Favoritos sem tela. O desenho fecha só o controle visual e o nome acessível.
-- NEEDS CLARIFICATION: a ida à PDP, à PLP ou ao placeholder conta como saída da visualização da home? Efeito A, recomendado por este desenho: continua a mesma visita, a impressão não dispara de novo e combina com o scroll preservado. Efeito B: a volta é uma visita nova e a impressão pode disparar outra vez.
-- NEEDS CLARIFICATION: o clique no card carrega o `item_id` do catálogo de exemplo, além de `item_position`? A impressão do card no carrossel já carrega o id. Sem o id no clique, a conta por peça depende da posição.
-- NEEDS CLARIFICATION: hero, faixa promocional e Busca emitem evento neste corte? A spec fecha o tracking dos módulos da zona. Efeito A: a estrutura fixa fica de fora e o CTR do hero não aparece. Efeito B: slide, faixa e Busca emitem clique com um identificador estável próprio, fora da posição dos módulos.
-- NEEDS CLARIFICATION: o tom direto destas frases serve? A constituição não fecha o tom. A alternativa é um tom mais promocional nas mesmas telas, com outra passagem de microcopy.
-- NEEDS CLARIFICATION (próximo corte, não bloqueia esta issue): no destaque de coleção, uma única imagem utilizável deixa o módulo de fora ou mostra o bloco? E o contador desse módulo, ao chegar a zero, some como a faixa promocional ou permanece visível?
+Nenhuma. As sete perguntas deste desenho foram respondidas abaixo.
+
+## Decisões (aprovadas por Tiago em 24/11/2026)
+
+- **D1.** O toque em "Adicionar à sacola" na PDP simples mostra o aviso "Adicionado à sacola" e soma 1 ao contador da aba Sacola. A tela não muda.
+  Justificativa: a aba Sacola não abre neste corte, e a pessoa precisa ver que a peça entrou.
+- **D2.** O favorito fica gravado no aparelho e continua marcado depois de fechar o app. Desmarcar também fica gravado.
+  Justificativa: a aba Favoritos não abre, e o coração é o lugar em que a escolha aparece.
+- **D3.** Ir até uma peça e voltar é a mesma visita. Uma visita nova só começa depois de 30 minutos sem toque, rolagem ou movimento de foco.
+  Justificativa: a volta com a rolagem preservada é a mesma visita. O intervalo de 30 minutos separa uma pausa de uma visita nova.
+- **D4.** O clique na peça leva `product_id`, além da posição. `product_id` é o identificador da peça no catálogo de exemplo.
+  Justificativa: a posição sozinha não identifica a peça.
+- **D5.** Hero, faixa de oferta e busca entram na medição neste corte. A busca medida é o toque que abre o placeholder.
+  Justificativa: a campanha do topo e a busca também são caminhos da home.
+- **D6.** O tom direto das frases fica mantido.
+  Justificativa: as frases já escritas dizem o que houve e o que fazer agora.
+- **D7.** No próximo corte, o destaque de coleção com uma única imagem aparece por inteiro. O contador desse bloco some ao chegar a zero, sem texto no lugar, como a faixa de oferta. O restante do bloco permanece. Esta decisão não entra no aceite desta issue.
+  Justificativa: uma imagem ainda apresenta a coleção, e o zero do contador não fica na tela.
 
 ## Handoff para o designer
 
@@ -605,11 +641,11 @@ Etapa opcional. O desenho em texto já segue sem Figma.
 
 - **Status do designer:** pendente
 - **Figma:**
-- **O que revisar:** ordem faixa, header e hero; header que some e volta; peek de 20%; proporções 3:4, 4:5, 1:1 e 16:9; alvos de 48 dp; ordem de foco e os botões "Anterior" e "Próximo"; estados de skeleton, offline, erro, vazio da PLP, imagem quebrada e contador expirado; tom das frases. Há um protótipo não clicável em https://www.figma.com/design/KVkG2hp0TrNc1bgN5bmZ4M com as telas Home topo, Home rolada, PLP, PDP, loading, erro offline e PLP vazia. Este desenho não leu esse arquivo. O link não é layout aprovado e não entra no campo Figma enquanto uma pessoa não colar o que o designer revisar.
+- **O que revisar:** ordem faixa, header e hero; header que some e volta; peek de 20%; proporções 3:4, 4:5, 1:1 e 16:9; alvos de 48 dp; ordem de foco e os botões "Anterior" e "Próximo"; estados de skeleton, offline, erro, vazio da PLP, imagem quebrada e contador expirado; o aviso "Adicionado à sacola" e o número na aba Sacola; o coração que continua marcado depois de fechar o app. O tom direto já está aprovado. Há um protótipo não clicável em https://www.figma.com/design/KVkG2hp0TrNc1bgN5bmZ4M com as telas Home topo, Home rolada, PLP, PDP, loading, erro offline e PLP vazia. Este desenho não leu esse arquivo. O link não é layout aprovado e não entra no campo Figma enquanto uma pessoa não colar o que o designer revisar.
 - **Quem libera a implementação:** a pessoa product owner, com o rótulo `ready-to-implement`, depois da revisão de um modelo de outro provedor. Status `aprovado` ou `dispensado` fica registrado aqui antes desse rótulo.
 
 ## Fontes
 
-- **Usadas:** `specs/2-home-modular/spec.md`, inclusive as decisões aprovadas por Tiago em 24/11/2026; `.specify/memory/constitution.md`; `.specify/templates/ux-spec-template.md`; `docs/adr/0001-stack-react-native-expo.md` só para saber que a superfície é um app em React Native com Expo; a issue #2, com o rótulo `ready-for-ux`; comportamento observável publicamente em apps de varejo de moda, descrito sem marca.
+- **Usadas:** `specs/2-home-modular/spec.md`, inclusive as decisões de produto aprovadas por Tiago em 24/11/2026; as sete respostas de UX aprovadas por Tiago em 24/11/2026, registradas na seção Decisões deste arquivo; `.specify/memory/constitution.md`; `.specify/templates/ux-spec-template.md`; `docs/adr/0001-stack-react-native-expo.md` só para saber que a superfície é um app em React Native com Expo; a issue #2, com o rótulo `ready-for-ux`; comportamento observável publicamente em apps de varejo de moda, descrito sem marca.
 - **Olhada só como formato, sem tratar como aprovada:** `docs/backlog/001-vitrine-ux-spec.md`.
 - **Não usadas:** código, catálogo, imagem ou documento interno de terceiros. O protótipo em https://www.figma.com/design/KVkG2hp0TrNc1bgN5bmZ4M não foi lido. Nenhum nome de varejista entra nesta spec.
