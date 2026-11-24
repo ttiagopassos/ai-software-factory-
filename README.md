@@ -30,7 +30,7 @@ Cada ideia percorre esta ordem:
 11. **Deploy.** A alteração aprovada vai para um ambiente de verdade. Neste esqueleto o deploy ainda é manual.
 12. **Monitoramento.** O que acontece depois do deploy volta como issue nova para a triagem.
 
-Você entra em três portões, no mínimo: aprovar a spec de produto, aceitar a UX e aceitar o pull request de código. O resto é trabalho de agente, até o deploy.
+Você entra em três portões, no mínimo: aprovar a spec de produto, aceitar a UX e aceitar o pull request de código. O resto é trabalho de agente, até o deploy. Dois rótulos só você aplica: `ready-for-ux`, depois de aceitar a spec de produto, e `ready-to-implement`, depois de aceitar a UX. Esse segundo é o que libera o código. O rótulo `done` entra sozinho quando você faz o merge do PR de código.
 
 ```text
 triage → ready-for-spec → spec-pr → ready-for-ux → ux-pr → ready-to-implement → implementation-pr → review → done
@@ -45,7 +45,7 @@ Deploy e monitoramento acontecem depois de `done`. Se o monitoramento achar um p
 | Papel | Quem | Faz | Não faz |
 | --- | --- | --- | --- |
 | Product owner | Você | Decide o produto, responde `needs-info`, aprova a spec, aceita a UX, aceita o merge | Não precisa escrever código nem desenhar no Figma |
-| Triagem | Agente | Classifica a issue e aplica o próximo rótulo | Não escreve spec nem código |
+| Triagem | Agente | Classifica a issue e pede o próximo rótulo no comentário | Não escreve spec nem código nem edita rótulo |
 | Spec writer | Agente | Escreve a spec de produto e, depois da UX, a spec técnica | Não autoriza a UX nem a implementação |
 | Spec critic | Agente juiz | Lê só a spec de produto e lista decisões em aberto | Não usa o chat de quem escreveu a spec e não aprova |
 | UX | Agente | Desenha a experiência e deixa o handoff do designer | Não escolhe decisão de produto em aberto e não implementa |
@@ -63,9 +63,9 @@ Regra fixa: o provedor que escreveu um artefato não é o provedor que julga ess
 
 O trabalho entra como **issue** no GitHub, com um rótulo.
 
-1. Crie os rótulos uma vez (seção abaixo).
+1. Os rótulos se mantêm sozinhos (seção abaixo). Não precisa rodar comando.
 2. Abra uma issue pelo modelo **Nova ideia** em `.github/ISSUE_TEMPLATE/`. O modelo já pede o rótulo `triage`.
-3. Os agentes seguem o rótulo. Você muda para `ready-for-ux` depois da spec de produto, e para `ready-to-implement` só depois de aceitar a UX.
+3. Os agentes não trocam rótulo. Quem abre pull request escreve `Refs #N` no corpo (no PR de código pode ser `Closes #N`). O workflow troca a etapa. Você aplica `ready-for-ux` depois da spec de produto, e `ready-to-implement` só depois de aceitar a UX.
 4. Relatos do que já está no ar usam o modelo **Feedback de monitoramento** e também começam em `triage`.
 
 Rascunhos que ainda não são issues ficam em [`docs/backlog/`](docs/backlog/).
@@ -76,33 +76,44 @@ Os agentes deste esqueleto **não disparam sozinhos**. Os arquivos dizem o que c
 
 | Rótulo | Significado | Quem aplica |
 | --- | --- | --- |
-| `triage` | Ideia nova, esperando classificação | Quem abre a issue |
-| `ready-for-spec` | Dá para especificar | Triagem |
-| `spec-pr` | Spec de produto em pull request | Spec writer |
+| `triage` | Ideia nova, esperando classificação | Quem abre a issue. O modelo já pede |
+| `ready-for-spec` | Dá para especificar | Workflow, quando a triagem pede no comentário |
+| `spec-pr` | Spec de produto em pull request | Workflow, quando abre o PR da spec |
 | `ready-for-ux` | Você aprovou a spec de produto | Você |
-| `ux-pr` | Desenho da experiência em pull request | UX |
+| `ux-pr` | Desenho da experiência em pull request | Workflow, se a issue já está em `ready-for-ux` |
 | `ready-to-implement` | Você aceitou a UX | Você |
-| `implementation-pr` | Código em pull request | Implementer |
-| `review` | Revisão e verificação em andamento | Reviewer |
-| `done` | Pull request aceito | Você, ao fazer o merge |
-| `needs-info` | Pausa até uma resposta humana | Triagem, spec critic, UX ou você |
-| `high-risk` | PR de código grande ou arriscado. Chama o segundo juiz | Reviewer, ou você |
+| `implementation-pr` | Código em pull request | Workflow, se a issue já está em `ready-to-implement` |
+| `review` | Revisão e verificação em andamento | Workflow, quando a revisão de código é publicada |
+| `done` | Pull request de código aceito | Workflow, quando você faz o merge |
+| `needs-info` | Pausa até uma resposta humana | Workflow, quando um comentário pede, ou você |
+| `high-risk` | PR de código grande ou arriscado. Chama o segundo juiz | Workflow, no PR de código |
 
-Uma issue tem um rótulo de etapa por vez. `needs-info` e `high-risk` podem existir junto com a etapa. `high-risk` vale no pull request de código.
+Uma issue tem um rótulo de etapa por vez. Ao colocar o rótulo novo, o workflow tira o da etapa anterior. `needs-info` e `high-risk` podem existir junto com a etapa. `high-risk` também vai no pull request de código.
 
-Para criar ou atualizar os rótulos no GitHub:
+Os rótulos e as trocas de etapa são automáticos. Você não roda script para isso.
 
-```bash
-bash scripts/create-labels.sh
-```
+Quando `scripts/create-labels.sh` ou o workflow de rótulos muda na branch principal, o GitHub cria ou atualiza a lista sozinho. A Action **Create factory labels** também aceita *Run workflow*, se um dia precisar. Ela usa o token do próprio GitHub. Não cadastre segredo para isso.
 
-O comando pede o [GitHub CLI](https://cli.github.com/) (`gh`) autenticado. Para ver o que ele faria, sem chamar o GitHub:
+O que liga a issue ao pull request é uma linha no corpo: `Refs #N`. No PR de código que conclui a issue, pode ser `Closes #N`. Sem essa linha, o rótulo não muda.
+
+| O que aconteceu | O que a issue faz |
+| --- | --- |
+| Abre um PR que só mexe em `specs/<número>-<slug>/spec.md` | Vai para `spec-pr` |
+| Esse PR entra na branch principal | Continua. Você aplica `ready-for-ux` |
+| Abre um PR com `ux-spec.md` ou um doc de UX, e você já aplicou `ready-for-ux` | Vai para `ux-pr` |
+| Esse PR entra na branch principal | Continua. Você aplica `ready-to-implement` depois de aceitar a UX |
+| Abre um PR em `apps/`, e você já aplicou `ready-to-implement` | Vai para `implementation-pr` |
+| A revisão de código é publicada | Vai para `review` |
+| Esse PR entra na branch principal | Vai para `done` |
+| O PR de código tem 400 linhas ou mais (sem contar lockfile), ou mexe em login, pagamento, checkout, conta ou dado pessoal | Ganha também `high-risk` |
+
+O passo humano que libera o código é aplicar `ready-to-implement`, depois de aceitar a UX. A constituição também pede que você aplique `ready-for-ux` depois de aceitar a spec de produto. O workflow avisa na issue e não aplica esses dois no seu lugar.
+
+Para ver os comandos de rótulo sem chamar o GitHub:
 
 ```bash
 DRY_RUN=1 bash scripts/create-labels.sh
 ```
-
-Dá para fazer o mesmo pela Action **Create factory labels**: na aba Actions, escolha o workflow e rode com *Run workflow*. Ela usa o token automático do GitHub. Não cadastre segredo para isso.
 
 ## Como medir
 
@@ -126,7 +137,9 @@ A meta não é um painel automático. É um registro simples o bastante para voc
 | `.specify/templates/` | Modelos da spec de produto, da UX e da spec técnica |
 | `specs/` | Specs de cada entrega, quando existirem |
 | `.github/ISSUE_TEMPLATE/` | Modelos de issue |
-| `scripts/create-labels.sh` | Cria os rótulos |
+| `scripts/create-labels.sh` | Cria ou atualiza os rótulos. O workflow roda isso sozinho |
+| `.github/workflows/factory-transitions.yml` | Troca o rótulo da issue a partir do pull request |
+| `.github/workflows/create-labels.yml` | Mantém a lista de rótulos quando o script muda na branch principal |
 | `docs/metrics.md` | Planilha das métricas |
 | `docs/adr/` | Decisões de arquitetura. A 0001 fixa Expo para o `vitrine` |
 | `docs/backlog/` | Rascunhos de issue, ainda não abertos |

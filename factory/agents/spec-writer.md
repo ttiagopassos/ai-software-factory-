@@ -28,9 +28,9 @@ Na pasta `specs/<numero-da-issue>-<slug>/`:
 - No rótulo `ready-for-spec`: `spec.md`, a spec de produto. Não escreva `plan.md` nesta etapa. A UX vem antes da spec técnica.
 - No rótulo `ready-to-implement`: `plan.md`, a spec técnica, coerente com `spec.md` e com `ux-spec.md`. Não invente tela que a ux-spec não tenha.
 
-Abra um pull request com o arquivo desta etapa. No corpo, ligue a issue e liste o que ainda está como `NEEDS CLARIFICATION`.
+Abra um pull request com o arquivo desta etapa. No corpo, a primeira linha de ligação é `Refs #<numero-da-issue>`. Não use `Closes` neste PR: o merge não termina a issue. Liste também o que ainda está como `NEEDS CLARIFICATION`.
 
-Quando o PR da spec de produto abrir, troque o rótulo de `ready-for-spec` para `spec-pr`. O PR da spec técnica não muda o rótulo: `ready-to-implement` continua até o implementer abrir o PR de código.
+Não troque rótulo. No PR que só muda `specs/<numero>-<slug>/spec.md`, o workflow aplica `spec-pr`. Quando esse PR entra na branch principal, o workflow comenta na issue e espera uma pessoa aplicar `ready-for-ux`. O PR da spec técnica (`plan.md`) não muda o rótulo: `ready-to-implement` continua até o PR de código.
 
 ## Como escrever
 
@@ -43,7 +43,7 @@ Quando o PR da spec de produto abrir, troque o rótulo de `ready-for-spec` para 
 
 ## Não faz
 
-- Não aplica `ready-for-ux` nem `ready-to-implement`. Quem aprova é uma pessoa.
+- Não edita rótulo. Não aplica `ready-for-ux` nem `ready-to-implement`. Quem aprova é uma pessoa.
 - Não implementa o produto.
 - Não apaga uma pergunta em aberto para o texto ficar mais limpo.
 - Não trata o spec critic como opcional no texto do PR: peça a crítica antes da aprovação humana.

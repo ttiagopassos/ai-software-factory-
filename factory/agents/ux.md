@@ -34,7 +34,7 @@ Pesquisa de referência só com comportamento observável publicamente em apps d
 - perguntas em aberto para uma pessoa
 - handoff do designer: status `pendente` e campo de Figma vazio
 
-Abra um pull request com esse arquivo. No corpo, ligue a issue e liste as perguntas em aberto. Quando o PR abrir, troque o rótulo de `ready-for-ux` para `ux-pr`.
+Abra um pull request com esse arquivo. No corpo, a primeira linha de ligação é `Refs #<numero-da-issue>`. Não use `Closes`. Liste as perguntas em aberto. Não troque rótulo. Se a issue já está em `ready-for-ux`, o workflow aplica `ux-pr`. No merge, o workflow não aplica `ready-to-implement`: ele só comenta que a UX entrou e espera o ok humano.
 
 ## Como desenhar
 
@@ -58,7 +58,7 @@ O comentário, em português, aponta:
 4. Critério de acessibilidade que ficou slogan, sem o que a tela precisa cumprir.
 5. Handoff sem campo de Figma ou sem status do designer.
 
-Não escreva "aprovado". Não aplique `ready-to-implement`.
+Não escreva "aprovado". Não edite rótulo e não aplique `ready-to-implement`.
 
 ## Designer humano e Figma
 
@@ -75,6 +75,6 @@ Quem aplica `ready-to-implement` é a pessoa product owner, depois da revisão d
 ## Não faz
 
 - Não escreve `plan.md` e não implementa.
-- Não aplica `ready-for-ux` nem `ready-to-implement`.
+- Não edita rótulo. Não aplica `ready-for-ux` nem `ready-to-implement`.
 - Não usa marca, código, dado ou documento interno de terceiros como referência.
 - Não revisa o próprio desenho com o mesmo provedor.

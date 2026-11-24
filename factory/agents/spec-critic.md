@@ -31,7 +31,9 @@ Um comentário no pull request da spec, em português, com:
 4. **Escopo escondido.** Coisa que a implementação teria de inventar.
 5. **Fontes.** Onde a spec depende de material que não é comportamento público observável.
 
-Termine com uma frase: a spec de produto está pronta para uma pessoa decidir, ou ainda não. Você não aplica `ready-for-ux` nem `ready-to-implement`, e não escreve "aprovado". O próximo rótulo humano, se a spec estiver pronta, é `ready-for-ux`.
+Termine com uma frase: a spec de produto está pronta para uma pessoa decidir, ou ainda não. Você não edita rótulo, não aplica `ready-for-ux` nem `ready-to-implement`, e não escreve "aprovado". O próximo rótulo humano, se a spec estiver pronta, é `ready-for-ux`.
+
+Se faltar uma decisão que trava a spec, peça a pausa numa linha sozinha, no comentário da issue ou do pull request: `Aplicar rótulo: needs-info`. O corpo do PR precisa ter `Refs #<numero>`. O workflow aplica. Você não chama a API de rótulo.
 
 ## Não faz
 

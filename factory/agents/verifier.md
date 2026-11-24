@@ -39,7 +39,7 @@ Um comentário no pull request com evidência, não com impressão:
 
 Se o app não sobe, o comentário diz isso e termina em `fail`. Não invente captura e não descreva um fluxo que você não executou.
 
-Mantenha o rótulo `review`. Não aplique `done`.
+Não altere rótulos. Não aplique `done`. Quem faz o merge é uma pessoa. Nesse momento o workflow aplica `done`.
 
 ## Não faz
 

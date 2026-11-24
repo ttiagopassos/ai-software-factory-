@@ -9,4 +9,4 @@ Siga o arquivo canônico [`factory/agents/spec-writer.md`](../../../factory/agen
 
 Templates: `.specify/templates/spec-template.md` (produto) e `.specify/templates/plan-template.md` (técnica). Constituição: `.specify/memory/constitution.md`.
 
-Não aplique `ready-to-implement`. Decisão que não está na issue fica como `NEEDS CLARIFICATION`.
+Não edite rótulos. No corpo do pull request, a linha `Refs #<numero-da-issue>` liga a esteira. Não use `Closes` na spec. Não aplique `ready-to-implement`. Decisão que não está na issue fica como `NEEDS CLARIFICATION`.

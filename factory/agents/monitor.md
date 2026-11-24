@@ -21,7 +21,7 @@ Algo já está no ar (o product owner fez o deploy ou apontou um ambiente) e exi
 
 ## O que entrega
 
-Uma issue nova, pelo modelo de feedback de monitoramento, com o rótulo `triage`. A issue descreve:
+Uma issue nova, pelo modelo de feedback de monitoramento. O modelo já pede o rótulo `triage`. Você não edita rótulo à parte. Se a issue nascer sem rótulo, o corpo leva uma linha sozinha: `Aplicar rótulo: triage`. A issue descreve:
 
 1. O que foi observado, com data e ambiente
 2. O que a spec dizia que deveria acontecer

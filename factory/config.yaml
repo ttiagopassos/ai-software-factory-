@@ -31,6 +31,11 @@ pipeline:
   description: >
     Uma issue carrega um rótulo de etapa. needs-info é pausa, não etapa.
     Deploy e monitoramento ficam depois de done e ainda são manuais.
+    Agentes não editam rótulo. O workflow .github/workflows/factory-transitions.yml
+    aplica a etapa a partir do pull request. O corpo precisa de Refs #N ou Closes #N.
+    ready-for-ux e ready-to-implement só uma pessoa aplica.
+  transitions:
+    workflow: ".github/workflows/factory-transitions.yml"
   stages:
     - id: triage
       label: triage
@@ -73,7 +78,7 @@ pipeline:
       label: review
       agent: verifier
       next: done
-      note: O verifier não aplica done. Quem faz o merge aplica done.
+      note: O verifier não aplica done. O merge é de uma pessoa. O workflow aplica done nesse momento.
     - id: deploy
       label: done
       agent: human
@@ -192,7 +197,7 @@ human_gates:
       Reviewer e verifier deixaram comentários e evidências no pull request de código.
       Mudança visível inclui o preview do Expo que o product owner abre no celular.
     action: >
-      Fazer o merge e aplicar done. Pedir ajuste se a evidência não sustentar a spec
+      Fazer o merge. O workflow aplica done. Pedir ajuste se a evidência não sustentar a spec
       ou se o preview do celular não estiver no PR.
 
 # Nomes de segredo. Valores não entram neste arquivo. Quem cadastra é o product owner.
@@ -215,6 +220,7 @@ rules:
   - Um modelo não julga artefato que ele mesmo escreveu. Juiz e segundo juiz são provedores diferentes do autor.
   - O segundo juiz só entra em pull request de implementação que cumprir second_judge.criterion.
   - Implementação só começa com spec de produto, ux-spec e spec técnica, e com o rótulo ready-to-implement aplicado por uma pessoa.
+  - Agentes não criam nem editam rótulo. O workflow factory-transitions aplica a etapa. Uma pessoa aplica ready-for-ux e ready-to-implement.
   - Designer humano e link de Figma são opcionais. O product owner registra aprovado ou dispensado na ux-spec.
   - A fonte do produto é comportamento observável publicamente em apps de varejo de moda.
   - Código, dados e documentos internos de terceiros ficam de fora.

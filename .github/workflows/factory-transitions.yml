@@ -1,0 +1,38 @@
+# Não aplica ready-for-ux nem ready-to-implement.
+# A constituição exige que uma pessoa aplique esses dois.
+name: Transições da fábrica
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, closed]
+  pull_request_review:
+    types: [submitted]
+  issue_comment:
+    types: [created]
+  issues:
+    types: [labeled]
+
+# contents: read para o checkout. issues: write troca rótulo e comenta na issue.
+# pull-requests: write comenta no PR e aplica high-risk nele.
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: factory-transitions-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  transicionar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Aplicar transição
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/factory-transitions.sh
