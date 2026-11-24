@@ -7,6 +7,7 @@ on:
       - "apps/vitrine/**"
       - ".github/workflows/vitrine-preview.yml"
       - ".github/scripts/upsert-pr-comment.sh"
+      - ".github/scripts/probe-eas-update.mjs"
 
 concurrency:
   group: vitrine-preview-${{ github.event.number }}
@@ -112,6 +113,13 @@ jobs:
           comment: false
           command: eas update --auto --branch pr-${{ github.event.number }}
 
+      - name: Conferir o download no Android
+        if: steps.expo-token.outputs.present == 'true'
+        env:
+          PROJECT_ID: ${{ steps.preview.outputs.projectId }}
+          GROUP_ID: ${{ steps.preview.outputs.groupId }}
+        run: node .github/scripts/probe-eas-update.mjs "$PROJECT_ID" "$GROUP_ID"
+
       - name: Comentar o QR no pull request
         if: steps.expo-token.outputs.present == 'true'
         env:
@@ -119,10 +127,12 @@ jobs:
           PR_NUMBER: ${{ github.event.number }}
           QR: ${{ steps.preview.outputs.qr }}
           LINK: ${{ steps.preview.outputs.link }}
+          PROJECT_ID: ${{ steps.preview.outputs.projectId }}
+          GROUP_ID: ${{ steps.preview.outputs.groupId }}
         run: |
           set -euo pipefail
-          if [ -z "$QR" ] || [ -z "$LINK" ]; then
-            echo "O preview não devolveu QR ou link."
+          if [ -z "$QR" ] || [ -z "$LINK" ] || [ -z "$PROJECT_ID" ] || [ -z "$GROUP_ID" ]; then
+            echo "O preview não devolveu QR, link ou ids do update."
             exit 1
           fi
           body="$(mktemp)"
@@ -130,15 +140,16 @@ jobs:
           <!-- vitrine-preview -->
           ## Preview no celular
 
-          Esta versão do Fashion Retail App já pode ser aberta no seu celular.
+          Esta versão do Fashion Retail App abre no Expo Go. Antes de escanear, entre na conta certa. Sem esse login o celular mostra a tela azul e o erro "Failed to download remote update".
 
-          1. Instale o aplicativo gratuito **Expo Go** (App Store ou Google Play), se ainda não tiver.
-          2. No celular, abra a câmera ou o Expo Go e escolha escanear um QR code.
-          3. Aponte para o código abaixo. O Expo Go abre o app nesta versão do pull request.
+          1. Instale o **Expo Go** pela Play Store ou pela App Store, se ainda não tiver. Use a versão atual da loja.
+          2. Abra o Expo Go, toque em **Profile** e entre na conta **ttiagopassos**. É a conta dona deste projeto. Se estiver em outra conta, saia e entre nesta.
+          3. No Expo Go, escolha escanear um QR code. A câmera do celular também serve.
+          4. Aponte para o código abaixo. O link dele é do Expo Go (\`exp://u.expo.dev/...\`), não de um app de desenvolvimento.
 
           <img alt="QR code para abrir o Fashion Retail App no Expo Go" src="${QR}" width="250" height="250" />
 
-          Se a câmera não reagir, atualize o Expo Go e tente de novo.
+          Se preferir tocar em vez de escanear, abra este endereço no celular, já logado: \`exp://u.expo.dev/${PROJECT_ID}/group/${GROUP_ID}\`
 
           Página desta versão no Expo: ${LINK}
 

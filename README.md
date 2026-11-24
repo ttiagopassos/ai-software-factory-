@@ -150,7 +150,7 @@ A spec de produto vira `specs/<numero>-<slug>/spec.md`. A experiência vira `ux-
 
 O Tiago é o product owner. Ele não escreve código. Quando existir um pull request de implementação, o corpo desse PR traz três coisas: um jeito de abrir o app no celular, um link de navegador quando a tela também funcionar na web, e imagens das telas.
 
-No celular, o caminho que continua valendo depois que o agente termina é um link de atualização do Expo (EAS Update), também mostrado como QR code. O Tiago instala o aplicativo gratuito **Expo Go** uma vez, pela loja do próprio celular. Depois, aponta a câmera para o QR code do PR ou toca o link com o celular. O Expo Go abre o Fashion Retail App naquela versão, com as telas que a pessoa usuária veria.
+No celular, o caminho que continua valendo depois que o agente termina é um link de atualização do Expo (EAS Update), também mostrado como QR code. O Tiago instala o aplicativo gratuito **Expo Go** uma vez, pela loja do próprio celular. Antes de escanear, ele abre o Expo Go e entra na conta **ttiagopassos**, a dona do projeto. Sem esse login, um celular de verdade recusa o download e mostra a tela azul com "Failed to download remote update". Com o login feito, ele aponta a câmera para o QR code do PR. O Expo Go abre o Fashion Retail App naquela versão.
 
 Se a mudança também aparecer no navegador, o PR traz um segundo link, o preview web do Expo. Esse link abre no navegador do celular ou do computador. As capturas no PR servem para olhar a tela antes de instalar o Expo Go.
 
