@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/vitrine/package-lock.json
+
+      - name: Instalar
+        working-directory: apps/vitrine
+        run: npm ci
+
+      - name: Lint
+        working-directory: apps/vitrine
+        run: npm run lint
+
+      - name: Tipos
+        working-directory: apps/vitrine
+        run: npm run typecheck
+
+      - name: Testes
+        working-directory: apps/vitrine
+        run: npm test
+
+      - name: Validar JSON da home
+        run: node scripts/validate-home-layout.mjs

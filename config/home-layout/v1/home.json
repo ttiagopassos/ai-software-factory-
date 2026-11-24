@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "layout_version": "2026-11-24.1",
+  "clock": "2026-11-24T16:00:00-03:00",
+  "promo_strip": {
+    "text": "Frete em peças selecionadas",
+    "ends_at": "2026-11-28T16:00:00-03:00",
+    "destination": "vitrine://collection/selecao-frete"
+  },
+  "hero": {
+    "slides": [
+      {
+        "slide_id": "hero-verao",
+        "image": "hero-verao",
+        "alt": "Peças leves em tons de areia e céu",
+        "destination": "vitrine://collection/verao-claro"
+      },
+      {
+        "slide_id": "hero-noite",
+        "image": "hero-noite",
+        "alt": "Casacos curtos para a noite",
+        "destination": "vitrine://collection/noite-curta"
+      },
+      {
+        "slide_id": "hero-linho",
+        "image": "hero-linho",
+        "alt": "Linho cru em corte reto",
+        "destination": "vitrine://collection/linho"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "module_id": "atalhos-categoria",
+      "type": "category_shortcuts",
+      "order": 10,
+      "title": "Categorias",
+      "visible": true,
+      "items": [
+        {
+          "item_id": "atalho-camisas",
+          "label": "Camisas",
+          "image": "cat-camisas",
+          "destination": "vitrine://category/camisas"
+        },
+        {
+          "item_id": "atalho-calcas",
+          "label": "Calças",
+          "image": "cat-calcas",
+          "destination": "vitrine://category/calcas"
+        },
+        {
+          "item_id": "atalho-vestidos",
+          "label": "Vestidos",
+          "image": "cat-vestidos",
+          "destination": "vitrine://category/vestidos"
+        },
+        {
+          "item_id": "atalho-casacos",
+          "label": "Casacos",
+          "image": "cat-casacos",
+          "destination": "vitrine://category/casacos"
+        }
+      ]
+    },
+    {
+      "module_id": "vitrine-novos",
+      "type": "product_grid",
+      "order": 20,
+      "title": "Novos",
+      "visible": true,
+      "layout": "grid",
+      "source": { "kind": "collection", "id": "novos" },
+      "see_all": "vitrine://collection/novos"
+    },
+    {
+      "module_id": "vitrine-destaques",
+      "type": "product_grid",
+      "order": 30,
+      "title": "Em destaque",
+      "visible": true,
+      "layout": "carousel",
+      "source": { "kind": "collection", "id": "destaques" },
+      "see_all": "vitrine://collection/destaques",
+      "show_see_all_card": true
+    },
+    {
+      "module_id": "banner-editorial",
+      "type": "editorial_banner",
+      "order": 40,
+      "title": "Editorial",
+      "visible": true,
+      "image": "banner-linho",
+      "alt": "Editorial de linho cru sobre fundo claro",
+      "destination": "vitrine://collection/linho"
+    }
+  ]
+}

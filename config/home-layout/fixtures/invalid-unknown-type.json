@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "layout_version": "fixture-unknown",
+  "clock": "2026-11-24T16:00:00-03:00",
+  "hero": { "slides": [] },
+  "modules": [
+    {
+      "module_id": "galeria-social",
+      "type": "social_gallery",
+      "order": 10
+    }
+  ]
+}

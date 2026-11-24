@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "layout_version": "fixture-missing-id",
+  "clock": "2026-11-24T16:00:00-03:00",
+  "hero": { "slides": [] },
+  "modules": [
+    {
+      "type": "editorial_banner",
+      "order": 10,
+      "image": "banner-linho",
+      "alt": "Sem identificador"
+    }
+  ]
+}
