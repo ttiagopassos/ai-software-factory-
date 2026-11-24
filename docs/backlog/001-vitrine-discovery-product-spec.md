@@ -32,7 +32,7 @@ A única fonte permitida é o comportamento observável publicamente em apps de 
 
 ## Fora de escopo
 
-- Implementar o app, escolher stack ou abrir pull request de código.
+- Implementar o app ou abrir pull request de código. A stack já foi decidida no [ADR 0001](../adr/0001-stack-react-native-expo.md) (React Native com Expo, TypeScript). Esta issue não a reabre.
 - Escrever a spec técnica (`plan.md`), salvo uma nota do que ela precisará decidir depois.
 - Publicar nas lojas, cobrar pagamento real ou operar um ambiente.
 - Copiar layout pixel a pixel de um app existente. A referência é o tipo de fluxo, não a identidade de uma empresa.
@@ -46,7 +46,7 @@ A triagem deve devolver estas perguntas se ainda estiverem abertas, com o rótul
 3. Dá para comprar sem criar conta?
 4. Qual é o idioma da interface?
 5. As cinco áreas (catálogo, produto, sacola, checkout, conta) entram todas no primeiro corte?
-6. O código do app fica neste repositório ou em outro?
+6. O código do app fica neste repositório ou em outro? A recomendação registrada no ADR 0001 é um monorepo neste repositório, pasta `apps/vitrine`. A pergunta segue aberta.
 
 ## Pronto quando
 

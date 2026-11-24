@@ -1,7 +1,7 @@
 # Definição da fábrica. Edite este arquivo para trocar modelos, rótulos ou portões.
 # Não coloque chaves de API, tokens ou senhas aqui.
 
-version: 0.3.0
+version: 0.4.0
 
 language:
   docs: pt-BR
@@ -15,6 +15,17 @@ product:
     sacola, checkout e conta.
   status: not-started
   source_policy: public-observable-behavior-only
+  stack:
+    framework: react-native
+    tooling: expo
+    language: typescript
+    adr: docs/adr/0001-stack-react-native-expo.md
+    code_location: undecided
+    code_location_recommendation: apps/vitrine
+    note: >
+      Decisão do product owner em 2026-11-24. O app ainda não começa.
+      Onde o código mora continua em aberto. A recomendação é monorepo
+      neste repositório, pasta apps/vitrine. Outro repositório é resposta válida.
 
 pipeline:
   description: >
@@ -177,8 +188,28 @@ human_gates:
     action: Aplicar ready-to-implement. Sem este rótulo, ninguém escreve a spec técnica nem o código.
   - id: accept-delivery
     who: human-product-owner
-    when: Reviewer e verifier deixaram comentários e evidências no pull request de código.
-    action: Fazer o merge e aplicar done. Pedir ajuste se a evidência não sustentar a spec.
+    when: >
+      Reviewer e verifier deixaram comentários e evidências no pull request de código.
+      Mudança visível inclui o preview do Expo que o product owner abre no celular.
+    action: >
+      Fazer o merge e aplicar done. Pedir ajuste se a evidência não sustentar a spec
+      ou se o preview do celular não estiver no PR.
+
+# Nomes de segredo. Valores não entram neste arquivo. Quem cadastra é o product owner.
+prerequisites:
+  note: >
+    O Tiago cadastra estes segredos no cofre do ambiente (Cursor ou GitHub Actions)
+    ou na conexão BrowserStack do Cursor. A fábrica não cria o valor.
+  secrets:
+    - name: EXPO_TOKEN
+      needed_for: Publicar o preview EAS Update que abre no Expo Go
+      registered_by: product-owner
+    - name: BROWSERSTACK_USERNAME
+      needed_for: Verifier testar em aparelho real
+      registered_by: product-owner
+    - name: BROWSERSTACK_ACCESS_KEY
+      needed_for: Verifier testar em aparelho real
+      registered_by: product-owner
 
 rules:
   - Um modelo não julga artefato que ele mesmo escreveu. Juiz e segundo juiz são provedores diferentes do autor.
@@ -187,4 +218,6 @@ rules:
   - Designer humano e link de Figma são opcionais. O product owner registra aprovado ou dispensado na ux-spec.
   - A fonte do produto é comportamento observável publicamente em apps de varejo de moda.
   - Código, dados e documentos internos de terceiros ficam de fora.
-  - Segredos não entram no git.
+  - Segredos não entram no git. EXPO_TOKEN e as credenciais do BrowserStack são pré-requisitos que o product owner cadastra.
+  - A spec técnica do vitrine assume React Native com Expo (TypeScript), ADR 0001.
+  - Pull request de implementação com tela visível traz preview do Expo no celular, preview web do Expo quando a tela existir no navegador, e capturas.

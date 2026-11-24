@@ -12,5 +12,5 @@ O modelo de cada papel está em [`config.yaml`](config.yaml).
 | [ux.md](agents/ux.md) | Desenha a experiência e prepara o handoff | Grok 4.7 (autor). Revisão: Gemini 3.1 Pro |
 | [implementer.md](agents/implementer.md) | Implementa a spec aprovada | Grok (autor) |
 | [reviewer.md](agents/reviewer.md) | Revisa o código | Gemini 3.1 Pro. Claude só se o PR for grande ou arriscado |
-| [verifier.md](agents/verifier.md) | Prova com testes e evidência visível | Gemini 3.1 Pro (juiz) |
+| [verifier.md](agents/verifier.md) | Prova com testes, preview do Expo e BrowserStack em aparelho real | Gemini 3.1 Pro (juiz) |
 | [monitor.md](agents/monitor.md) | Traz o que aconteceu depois do deploy | Grok (autor) |

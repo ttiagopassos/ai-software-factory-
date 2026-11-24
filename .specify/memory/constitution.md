@@ -28,7 +28,7 @@ O provedor que escreveu um artefato NÃO DEVE ser o provedor que julga esse arte
 
 ### IV. Evidence before done
 
-Uma entrega NÃO DEVE ser declarada pronta sem evidência no pull request: testes executados e, quando a mudança for visível, checagem no navegador ou no app com capturas. Quem faz o merge é uma pessoa, depois de ler essa evidência.
+Uma entrega NÃO DEVE ser declarada pronta sem evidência no pull request: testes executados e, quando a mudança for visível, o preview que o product owner abre no celular (QR code do Expo ou link de EAS Update / Expo Go), o preview web do Expo quando a tela existir no navegador, e capturas. Quem faz o merge é uma pessoa, depois de ler essa evidência.
 
 ### V. Small, reversible slices
 
@@ -46,6 +46,7 @@ Edite este bloco. Ele descreve o produto, não a fábrica.
 - **Nome genérico:** Fashion Retail App
 - **Codinome:** `vitrine`
 - **Superfície prevista:** aplicativo móvel, com catálogo, página de produto, sacola, checkout e conta
+- **Stack:** React Native com Expo (TypeScript). Registro em [`docs/adr/0001-stack-react-native-expo.md`](../../docs/adr/0001-stack-react-native-expo.md)
 - **O que esta versão não é:** [escreva aqui o que fica de fora, para a spec não crescer sozinha]
 
 ### Decisões de produto ainda abertas
@@ -57,7 +58,7 @@ Edite este bloco. Ele descreve o produto, não a fábrica.
 - [ ] Dá para comprar sem criar conta?
 - [ ] Qual idioma da interface?
 - [ ] Quais telas entram no primeiro corte, e qual fica para depois?
-- [ ] Onde o código do app vai morar: neste repositório ou em outro?
+- [ ] Onde o código do app vai morar? Recomendação: monorepo neste repositório, pasta `apps/vitrine`. A alternativa é outro repositório. A stack já está decidida e esta pergunta não a reabre.
 
 ## Quality bar (edit)
 
@@ -65,7 +66,7 @@ Edite este bloco quando quiser apertar ou afrouxar a barra. Os princípios I–V
 
 <!-- EDITAR -->
 
-- [ ] Todo fluxo visível da spec tem pelo menos uma captura no pull request.
+- [x] Todo pull request de implementação com tela visível traz, para o Tiago: preview do Expo no celular (QR code ou link de EAS Update / Expo Go), preview web do Expo quando a tela existir no navegador, e capturas.
 - [ ] Estado vazio e estado de erro entram na evidência quando a spec os cita.
 - [ ] Nenhum número de métrica é inventado. Se o painel não separa o custo, o registro diz isso.
 - [ ] Texto de interface da v1: [idioma e tom que você escolher]
@@ -75,9 +76,20 @@ Edite este bloco quando quiser apertar ou afrouxar a barra. Os princípios I–V
 
 <!-- EDITAR: lista do que a fábrica não faz nesta fase. -->
 
-- Construir o Fashion Retail App antes de uma spec de produto aprovada e de uma ux-spec aceita.
+- Construir o Fashion Retail App antes de uma spec de produto aprovada e de uma ux-spec aceita. A seção Stack registra a ferramenta e deixa o app sem código.
 - Automação de deploy e de monitoramento (os papéis existem; os gatilhos, não).
-- Escolher stack, loja de apps ou fornecedor de pagamento dentro desta constituição. Isso nasce na spec técnica, quando você já tiver aprovado o comportamento.
+- Escolher loja de apps ou fornecedor de pagamento dentro desta constituição. Isso nasce na spec técnica, quando você já tiver aprovado o comportamento.
+
+## Stack
+
+Decisão do product owner em 2026-11-24. O texto completo, com as alternativas, está no [ADR 0001](../../docs/adr/0001-stack-react-native-expo.md).
+
+- A spec técnica do Fashion Retail App (codinome `vitrine`) DEVE assumir React Native com Expo, em TypeScript.
+- A spec técnica parte dessa escolha. Nativo, Flutter e PWA já foram considerados no ADR.
+- O preview de cada entrega visível DEVE ser algo que o Tiago abre como usuário final: QR code do Expo ou link de EAS Update / Expo Go no celular, preview web do Expo quando a tela existir no navegador, e capturas no pull request.
+- O segredo `EXPO_TOKEN`, e as credenciais do BrowserStack que o verifier usa em aparelho real, são pré-requisitos que o Tiago cadastra. O valor NÃO DEVE entrar no git, na spec ou no pull request.
+- Onde o código mora continua em aberto. A recomendação é monorepo neste repositório, com o app em `apps/vitrine`. Outro repositório é resposta válida. Enquanto a pergunta estiver aberta, ninguém cria o app.
+- O preview web é um canal para o Tiago olhar a tela. A pergunta se a primeira versão também é um site continua na lista acima.
 
 ## Governance
 
@@ -86,4 +98,4 @@ Edite este bloco quando quiser apertar ou afrouxar a barra. Os princípios I–V
 - **Quem ratifica.** A pessoa product owner. Agente não ratifica a constituição.
 - **Templates.** Se um princípio novo mudar o que a spec precisa conter, o template em `.specify/templates/` muda no mesmo pull request.
 
-**Version**: 0.3.0 | **Ratified**: 2026-11-21 (rascunho; troque esta data quando você adotar o texto) | **Last Amended**: 2026-11-24
+**Version**: 0.4.0 | **Ratified**: 2026-11-21 (rascunho; troque esta data quando você adotar o texto) | **Last Amended**: 2026-11-24
