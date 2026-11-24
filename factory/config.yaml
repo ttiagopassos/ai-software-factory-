@@ -1,0 +1,190 @@
+# Definição da fábrica. Edite este arquivo para trocar modelos, rótulos ou portões.
+# Não coloque chaves de API, tokens ou senhas aqui.
+
+version: 0.3.0
+
+language:
+  docs: pt-BR
+  identifiers: en
+
+product:
+  name: Fashion Retail App
+  codename: vitrine
+  summary: >
+    Aplicativo móvel de e-commerce de moda, com catálogo, página de produto,
+    sacola, checkout e conta.
+  status: not-started
+  source_policy: public-observable-behavior-only
+
+pipeline:
+  description: >
+    Uma issue carrega um rótulo de etapa. needs-info é pausa, não etapa.
+    Deploy e monitoramento ficam depois de done e ainda são manuais.
+  stages:
+    - id: triage
+      label: triage
+      agent: triage
+      next: ready-for-spec
+    - id: spec
+      label: ready-for-spec
+      agent: spec-writer
+      next: spec-pr
+    - id: spec-critique
+      label: spec-pr
+      agent: spec-critic
+      next: ready-for-ux
+      note: O próximo rótulo só é aplicado por uma pessoa, depois da crítica da spec de produto.
+    - id: ux
+      label: ready-for-ux
+      agent: ux
+      next: ux-pr
+    - id: ux-review
+      label: ux-pr
+      agent: ux
+      next: ready-to-implement
+      note: >
+        Sessão nova, slot judge, sem o chat de quem desenhou.
+        Designer humano e Figma são opcionais.
+        Só uma pessoa aplica ready-to-implement.
+    - id: implement
+      label: ready-to-implement
+      agent: implementer
+      next: implementation-pr
+      note: Se plan.md não existe, o spec-writer escreve a spec técnica antes. O implementer não começa sem ela.
+    - id: review
+      label: implementation-pr
+      agent: reviewer
+      next: review
+      note: >
+        O reviewer usa o slot judge. Se o critério second_judge disparar,
+        uma segunda revisão usa o slot second_judge. Verifier continua no judge.
+    - id: verify
+      label: review
+      agent: verifier
+      next: done
+      note: O verifier não aplica done. Quem faz o merge aplica done.
+    - id: deploy
+      label: done
+      agent: human
+      next: monitor
+      note: Sem automação neste esqueleto.
+    - id: monitor
+      label: null
+      agent: monitor
+      next: triage
+      note: Achados voltam como issue nova com o rótulo triage.
+
+pause_label: needs-info
+
+models:
+  # Ids abaixo são sugestões. Use o id exato da sua conta.
+  # O juiz tem de ser outro provedor que não o autor do artefato julgado.
+  author:
+    provider: xai
+    model: grok
+  ux_author:
+    provider: xai
+    model: grok-4.7
+    note: Usado pelo papel ux. O campo model desse papel vence o id genérico do slot author.
+  judge:
+    provider: google
+    model: gemini-3.1-pro
+    display_name: Gemini 3.1 Pro
+    note: >
+      Juiz padrão do spec critic, da revisão de UX, do reviewer e do verifier.
+      Em 2026-11-24, a versão Pro mais recente listada no Cursor
+      (cursor.com/docs/models-and-pricing) é Gemini 3.1 Pro.
+      Troque o id quando uma Pro mais nova aparecer no seletor.
+  second_judge:
+    provider: anthropic
+    model: claude
+    display_name: Claude
+    optional: true
+    applies_to:
+      - reviewer
+    note: >
+      Segundo juiz, só em pull request de implementação que cumprir o critério
+      abaixo. Não substitui o juiz padrão. Provedor diferente do autor (xAI)
+      e do juiz padrão (Google). Ajuste o id para a versão de Claude do seletor.
+    criterion:
+      match: any
+      diff_lines:
+        min_additions_plus_deletions: 400
+        exclude_files:
+          - package-lock.json
+          - yarn.lock
+          - pnpm-lock.yaml
+          - Cargo.lock
+      path_contains:
+        - auth
+        - login
+        - session
+        - password
+        - credential
+        - payment
+        - checkout
+        - billing
+        - account
+        - address
+        - profile
+      label: high-risk
+
+roles:
+  triage:
+    agent_file: factory/agents/triage.md
+    model_slot: author
+  spec-writer:
+    agent_file: factory/agents/spec-writer.md
+    model_slot: author
+  spec-critic:
+    agent_file: factory/agents/spec-critic.md
+    model_slot: judge
+    judges: spec-writer
+  ux:
+    agent_file: factory/agents/ux.md
+    model_slot: author
+    provider: xai
+    model: grok-4.7
+    reviewed_by:
+      model_slot: judge
+      session: fresh
+  implementer:
+    agent_file: factory/agents/implementer.md
+    model_slot: author
+  reviewer:
+    agent_file: factory/agents/reviewer.md
+    model_slot: judge
+    second_judge_slot: second_judge
+    judges: implementer
+  verifier:
+    agent_file: factory/agents/verifier.md
+    model_slot: judge
+    judges: implementer
+  monitor:
+    agent_file: factory/agents/monitor.md
+    model_slot: author
+
+human_gates:
+  - id: approve-product-spec
+    who: human-product-owner
+    when: O pull request da spec de produto está aberto e o spec critic já comentou.
+    action: Aplicar ready-for-ux. Isso autoriza o desenho, não o código.
+  - id: approve-ux
+    who: human-product-owner
+    when: >
+      O pull request da ux-spec está aberto, o juiz de outro provedor já comentou,
+      e o handoff do designer está aprovado ou dispensado. Figma é opcional.
+    action: Aplicar ready-to-implement. Sem este rótulo, ninguém escreve a spec técnica nem o código.
+  - id: accept-delivery
+    who: human-product-owner
+    when: Reviewer e verifier deixaram comentários e evidências no pull request de código.
+    action: Fazer o merge e aplicar done. Pedir ajuste se a evidência não sustentar a spec.
+
+rules:
+  - Um modelo não julga artefato que ele mesmo escreveu. Juiz e segundo juiz são provedores diferentes do autor.
+  - O segundo juiz só entra em pull request de implementação que cumprir second_judge.criterion.
+  - Implementação só começa com spec de produto, ux-spec e spec técnica, e com o rótulo ready-to-implement aplicado por uma pessoa.
+  - Designer humano e link de Figma são opcionais. O product owner registra aprovado ou dispensado na ux-spec.
+  - A fonte do produto é comportamento observável publicamente em apps de varejo de moda.
+  - Código, dados e documentos internos de terceiros ficam de fora.
+  - Segredos não entram no git.

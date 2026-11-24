@@ -1,0 +1,21 @@
+name: Create factory labels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create or update labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A lista, inclusive ready-for-ux e ux-pr, está em scripts/create-labels.sh.
+        run: bash scripts/create-labels.sh
