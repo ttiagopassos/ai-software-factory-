@@ -24,7 +24,7 @@ Quem escreveu a spec de produto ou a ux-spec NÃO DEVE aplicar `ready-for-ux` ne
 
 ### III. No model grades its own work
 
-O provedor que escreveu um artefato NÃO DEVE ser o provedor que julga esse artefato. Spec critic, a revisão da ux-spec, reviewer e verifier DEVEM usar o slot `judge` de `factory/config.yaml`. Spec writer e implementer DEVEM usar o slot `author`. O agente de UX DEVE usar o modelo do papel `ux` (Grok 4.7, até você trocar o id). A revisão da ux-spec DEVE ocorrer numa sessão nova, sem o chat de quem desenhou.
+O provedor que escreveu um artefato NÃO DEVE ser o provedor que julga esse artefato. Spec critic, a revisão da ux-spec, reviewer e verifier DEVEM usar o slot `judge` de `factory/config.yaml`. O reviewer DEVE chamar o slot `second_judge` só quando o critério desse arquivo for verdadeiro, em pull request de implementação. Os dois slots DEVEM ser provedores diferentes do autor. Spec writer e implementer DEVEM usar o slot `author`. O agente de UX DEVE usar o modelo do papel `ux` (Grok 4.7, até você trocar o id). A revisão da ux-spec DEVE ocorrer numa sessão nova, sem o chat de quem desenhou.
 
 ### IV. Evidence before done
 
@@ -86,4 +86,4 @@ Edite este bloco quando quiser apertar ou afrouxar a barra. Os princípios I–V
 - **Quem ratifica.** A pessoa product owner. Agente não ratifica a constituição.
 - **Templates.** Se um princípio novo mudar o que a spec precisa conter, o template em `.specify/templates/` muda no mesmo pull request.
 
-**Version**: 0.2.0 | **Ratified**: 2026-11-21 (rascunho; troque esta data quando você adotar o texto) | **Last Amended**: 2026-11-23
+**Version**: 0.3.0 | **Ratified**: 2026-11-21 (rascunho; troque esta data quando você adotar o texto) | **Last Amended**: 2026-11-24

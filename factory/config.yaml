@@ -1,7 +1,7 @@
 # Definição da fábrica. Edite este arquivo para trocar modelos, rótulos ou portões.
 # Não coloque chaves de API, tokens ou senhas aqui.
 
-version: 0.2.0
+version: 0.3.0
 
 language:
   docs: pt-BR
@@ -55,6 +55,9 @@ pipeline:
       label: implementation-pr
       agent: reviewer
       next: review
+      note: >
+        O reviewer usa o slot judge. Se o critério second_judge disparar,
+        uma segunda revisão usa o slot second_judge. Verifier continua no judge.
     - id: verify
       label: review
       agent: verifier
@@ -84,11 +87,47 @@ models:
     model: grok-4.7
     note: Usado pelo papel ux. O campo model desse papel vence o id genérico do slot author.
   judge:
+    provider: google
+    model: gemini-3.1-pro
+    display_name: Gemini 3.1 Pro
+    note: >
+      Juiz padrão do spec critic, da revisão de UX, do reviewer e do verifier.
+      Em 2026-11-24, a versão Pro mais recente listada no Cursor
+      (cursor.com/docs/models-and-pricing) é Gemini 3.1 Pro.
+      Troque o id quando uma Pro mais nova aparecer no seletor.
+  second_judge:
     provider: anthropic
     model: claude
-    alternatives:
-      - openai
-      - google
+    display_name: Claude
+    optional: true
+    applies_to:
+      - reviewer
+    note: >
+      Segundo juiz, só em pull request de implementação que cumprir o critério
+      abaixo. Não substitui o juiz padrão. Provedor diferente do autor (xAI)
+      e do juiz padrão (Google). Ajuste o id para a versão de Claude do seletor.
+    criterion:
+      match: any
+      diff_lines:
+        min_additions_plus_deletions: 400
+        exclude_files:
+          - package-lock.json
+          - yarn.lock
+          - pnpm-lock.yaml
+          - Cargo.lock
+      path_contains:
+        - auth
+        - login
+        - session
+        - password
+        - credential
+        - payment
+        - checkout
+        - billing
+        - account
+        - address
+        - profile
+      label: high-risk
 
 roles:
   triage:
@@ -115,6 +154,7 @@ roles:
   reviewer:
     agent_file: factory/agents/reviewer.md
     model_slot: judge
+    second_judge_slot: second_judge
     judges: implementer
   verifier:
     agent_file: factory/agents/verifier.md
@@ -141,7 +181,8 @@ human_gates:
     action: Fazer o merge e aplicar done. Pedir ajuste se a evidência não sustentar a spec.
 
 rules:
-  - Um modelo não julga artefato que ele mesmo escreveu.
+  - Um modelo não julga artefato que ele mesmo escreveu. Juiz e segundo juiz são provedores diferentes do autor.
+  - O segundo juiz só entra em pull request de implementação que cumprir second_judge.criterion.
   - Implementação só começa com spec de produto, ux-spec e spec técnica, e com o rótulo ready-to-implement aplicado por uma pessoa.
   - Designer humano e link de Figma são opcionais. O product owner registra aprovado ou dispensado na ux-spec.
   - A fonte do produto é comportamento observável publicamente em apps de varejo de moda.

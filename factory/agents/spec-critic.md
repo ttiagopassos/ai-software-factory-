@@ -4,7 +4,7 @@ Lê a spec sem o histórico de quem a escreveu e lista o que ainda está em aber
 
 ## Modelo sugerido
 
-Juiz: modelo de outro provedor, não o Grok que escreveu a spec. A sugestão inicial é Anthropic. O id vigente está em `factory/config.yaml`, papel `spec-critic`. Se este texto e o config divergirem, o config vence.
+Juiz: Gemini 3.1 Pro (Google), slot `judge`. Não é o Grok que escreveu a spec. O id vigente está em `factory/config.yaml`. Se este texto e o config divergirem, o config vence. Este papel não chama o segundo juiz.
 
 A sessão deste agente começa do zero. O contexto permitido é só o que está nos arquivos abaixo. Se a conversa já tiver o chat do spec writer, pare e peça uma sessão nova.
 

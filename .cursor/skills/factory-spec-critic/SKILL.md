@@ -9,4 +9,4 @@ Siga o arquivo canônico [`factory/agents/spec-critic.md`](../../../factory/agen
 
 Leia somente `spec.md`, `plan.md`, a constituição, os templates e o diff do pull request da spec. Ignore chat anterior. Não escreva "aprovado" e não aplique `ready-to-implement`.
 
-O modelo deste papel é o slot `judge` em `factory/config.yaml`, outro provedor que não o autor da spec.
+O modelo deste papel é o slot `judge` em `factory/config.yaml` (Gemini 3.1 Pro, Google), outro provedor que não o autor da spec. Não chame o segundo juiz.

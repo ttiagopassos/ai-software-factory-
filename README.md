@@ -53,9 +53,9 @@ Deploy e monitoramento acontecem depois de `done`. Se o monitoramento achar um p
 | Verifier | Agente juiz | Roda testes e checagens visíveis; cola a evidência no PR | Não declara pronto sem evidência |
 | Monitor | Agente | Observa o que já está no ar e abre issue se algo quebrou | Não corrige produção por conta própria |
 
-A definição de cada agente está em [`factory/agents/`](factory/agents/). O modelo sugerido de cada um está em [`factory/config.yaml`](factory/config.yaml). Grok (xAI) é o autor padrão. O agente de UX usa Grok 4.7. O juiz sugerido é um modelo de outro provedor (a sugestão inicial é Anthropic), inclusive na revisão da ux-spec. Os ids são configuráveis: troque o arquivo, não espalhe o nome do modelo pelos outros textos.
+A definição de cada agente está em [`factory/agents/`](factory/agents/). O modelo sugerido de cada um está em [`factory/config.yaml`](factory/config.yaml). Grok (xAI) é o autor padrão. O agente de UX usa Grok 4.7. O juiz padrão é o Gemini 3.1 Pro (Google), na crítica da spec, na revisão da UX, na revisão de código e na verificação. O Claude (Anthropic) é um segundo juiz, só em pull request de código grande ou arriscado. Os ids são configuráveis: troque o arquivo, não espalhe o nome do modelo pelos outros textos.
 
-Regra fixa: o provedor que escreveu um artefato não é o provedor que julga esse artefato.
+Regra fixa: o provedor que escreveu um artefato não é o provedor que julga esse artefato. Gemini e Claude são os dois de fora da xAI.
 
 ## Como o trabalho entra
 
@@ -84,8 +84,9 @@ Os agentes deste esqueleto **não disparam sozinhos**. Os arquivos dizem o que c
 | `review` | Revisão e verificação em andamento | Reviewer |
 | `done` | Pull request aceito | Você, ao fazer o merge |
 | `needs-info` | Pausa até uma resposta humana | Triagem, spec critic, UX ou você |
+| `high-risk` | PR de código grande ou arriscado. Chama o segundo juiz | Reviewer, ou você |
 
-Uma issue tem um rótulo de etapa por vez. `needs-info` pode existir junto com a etapa.
+Uma issue tem um rótulo de etapa por vez. `needs-info` e `high-risk` podem existir junto com a etapa. `high-risk` vale no pull request de código.
 
 Para criar ou atualizar os rótulos no GitHub:
 
@@ -105,7 +106,7 @@ Dá para fazer o mesmo pela Action **Create factory labels**: na aba Actions, es
 
 Quatro números, definidos em [`docs/metrics.md`](docs/metrics.md):
 
-- **Custo por PR.** Quanto os modelos gastaram naquela entrega.
+- **Custo por PR.** Quanto os modelos gastaram naquela entrega, com o custo do juiz padrão e o do segundo juiz em colunas separadas.
 - **Interações humanas por PR.** Quantas vezes uma pessoa precisou agir.
 - **Cycle time.** Tempo desde a abertura da issue até o merge.
 - **Taxa de revert.** Parte dos merges que precisou ser desfeita.
@@ -134,7 +135,7 @@ A spec de produto vira `specs/<numero>-<slug>/spec.md`. A experiência vira `ux-
 Antes de abrir a primeira issue de verdade, vale editar:
 
 1. Os princípios e os espaços em branco da [constituição](.specify/memory/constitution.md).
-2. O provedor juiz em [`factory/config.yaml`](factory/config.yaml). A sugestão é um modelo que não seja da xAI.
+2. Os ids de modelo em [`factory/config.yaml`](factory/config.yaml). O juiz padrão é o Gemini 3.1 Pro. O segundo juiz é o Claude, no critério de 400 linhas, auth, pagamento, dados ou rótulo `high-risk`.
 3. Os nomes dos rótulos, se quiser outro vocabulário. Se mudar aqui, mude também o script e os agentes.
 4. O rascunho em [`docs/backlog/001-vitrine-discovery-product-spec.md`](docs/backlog/001-vitrine-discovery-product-spec.md), e só então cole o texto numa issue. O [ux-spec de exemplo](docs/backlog/001-vitrine-ux-spec.md) mostra a etapa seguinte. Ele não está aprovado e não autoriza código.
 5. Se o designer humano é obrigatório ou continua opcional. Hoje o agente desenha sozinho, e Figma entra se alguém colar o link.

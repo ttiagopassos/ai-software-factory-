@@ -20,6 +20,7 @@ LABELS=(
   "review|D93F0B|Revisão de código e verificação com evidências."
   "done|6F42C1|Entregue. O pull request foi aceito e incorporado."
   "needs-info|D4C5F9|Pausa. Falta uma decisão de uma pessoa."
+  "high-risk|B60205|PR de código grande ou arriscado. Aciona o segundo juiz."
 )
 
 DRY_RUN="${DRY_RUN:-0}"

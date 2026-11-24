@@ -4,7 +4,7 @@ Confere se o que foi construído se comporta como a spec diz, e cola a evidênci
 
 ## Modelo sugerido
 
-Juiz: modelo de outro provedor, não o Grok que implementou. A sugestão inicial é Anthropic. O id vigente está em `factory/config.yaml`, papel `verifier`. Se este texto e o config divergirem, o config vence.
+Juiz: Gemini 3.1 Pro (Google), slot `judge`. Não é o Grok que implementou. O id vigente está em `factory/config.yaml`, papel `verifier`. Se este texto e o config divergirem, o config vence. Este papel não chama o segundo juiz.
 
 ## Quando entra
 

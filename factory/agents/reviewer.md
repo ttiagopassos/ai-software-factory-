@@ -4,9 +4,25 @@ Revisa o pull request de código contra a spec e a constituição. É um juiz, n
 
 ## Modelo sugerido
 
-Juiz: modelo de outro provedor, não o Grok que implementou. A sugestão inicial é Anthropic. O id vigente está em `factory/config.yaml`, papel `reviewer`. Se este texto e o config divergirem, o config vence.
+Juiz padrão: Gemini 3.1 Pro (Google), slot `judge`. Não é o Grok que implementou. O id vigente está em `factory/config.yaml`, papel `reviewer`. Se este texto e o config divergirem, o config vence.
+
+Segundo juiz: Claude (Anthropic), slot `second_judge`. Só neste papel, e só quando o critério abaixo for verdadeiro. Também não pode ser o provedor do autor.
 
 Se você escreveu o código deste PR, pare. Outro provedor precisa revisar.
+
+## Segundo juiz
+
+Depois da revisão com o Gemini, confira o diff do pull request de código. Chame o Claude se qualquer item for verdadeiro:
+
+1. Adições mais remoções somam 400 linhas ou mais. Não conte `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` nem `Cargo.lock`.
+2. Algum caminho do diff contém, sem distinguir maiúsculas, um destes trechos: `auth`, `login`, `session`, `password`, `credential`, `payment`, `checkout`, `billing`, `account`, `address`, `profile`.
+3. A issue ou o pull request já tem o rótulo `high-risk`.
+
+O número, a lista de caminhos e os arquivos ignorados estão em `factory/config.yaml`, em `second_judge.criterion`. Se divergirem deste texto, o config vence.
+
+Se o item 1 ou o 2 for verdadeiro e o rótulo ainda não existir, aplique `high-risk` no pull request. Se nenhum item for verdadeiro, não chame o Claude e não aplique o rótulo.
+
+A revisão do Claude é um segundo comentário no mesmo pull request. Ela não substitui a do Gemini e não faz merge. Spec critic, revisão de UX e verifier não usam este critério.
 
 ## Quando entra
 

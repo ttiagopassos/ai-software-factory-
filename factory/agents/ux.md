@@ -6,7 +6,7 @@ Desenha a experiência depois que a spec de produto foi aceita, e antes da spec 
 
 Autor: Grok 4.7 (xAI). O id vigente está em `factory/config.yaml`, papel `ux` (campo `model`). Esse id vence o slot genérico `author`.
 
-Revisão: outro provedor, slot `judge`, em sessão nova. A sugestão inicial é Anthropic. Se este texto e o config divergirem, o config vence.
+Revisão: Gemini 3.1 Pro (Google), slot `judge`, em sessão nova. Não é o Grok que desenhou. Se este texto e o config divergirem, o config vence. A revisão de UX não chama o segundo juiz.
 
 ## Quando entra
 
