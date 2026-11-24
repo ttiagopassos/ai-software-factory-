@@ -15,21 +15,21 @@ Preencha em português. O que a spec de produto não decidiu continua como NEEDS
 
 ## Technical Context
 
-**Language/Version**: [ex.: a definir, ou NEEDS CLARIFICATION]
+**Language/Version**: TypeScript no Expo (React Native). Este plano fixa a versão do SDK entre as versões estáveis do Expo na data dele.
 
-**Primary Dependencies**: [bibliotecas principais, ou NEEDS CLARIFICATION]
+**Primary Dependencies**: Expo, React Native e TypeScript. Outra biblioteca só entra se a spec de produto pedir o comportamento que ela cobre.
 
 **Storage**: [onde os dados ficam, ou N/A]
 
 **Testing**: [como os testes rodam]
 
-**Target Platform**: [ex.: app móvel, navegador, ou NEEDS CLARIFICATION]
+**Target Platform**: Aplicativo iOS e Android via Expo. Expo Web entra no preview quando a tela desta entrega existir no navegador.
 
-**Project Type**: [ex.: mobile-app]
+**Project Type**: mobile-app (Expo)
 
 **Performance Goals**: [meta observável, ou NEEDS CLARIFICATION]
 
-**Constraints**: [limites da constituição e da spec de produto]
+**Constraints**: Constituição (seção Stack) e ADR 0001. A stack é React Native com Expo (TypeScript). Este plano não reabre nativo, Flutter nem PWA. Segredos (`EXPO_TOKEN`, credenciais do BrowserStack) ficam no cofre que o Tiago cadastra.
 
 **Scale/Scope**: [quantas telas ou fluxos esta entrega cobre]
 
@@ -50,9 +50,11 @@ Se algum item falhar e ainda assim seguir, registre em Complexity Tracking. Sem 
 Como o verifier vai provar esta entrega:
 
 - **Testes automatizados:** [comando]
-- **Fluxo visível:** [passos no navegador ou no app]
-- **Capturas esperadas:** [lista curta dos estados]
-- **Evidência no PR:** [onde o comentário cola comando, resultado e imagens]
+- **Preview no celular (Tiago):** QR code do Expo ou link de EAS Update / Expo Go. O link publicado com EAS Update é o que continua válido depois que a sessão do agente acaba. O QR de `npx expo start` só vale enquanto essa sessão estiver no ar.
+- **Preview web:** URL do Expo Web, quando a tela existir no navegador. Se a tela depender de algo que só o celular faz, uma frase diz o motivo e a URL fica de fora.
+- **Capturas esperadas:** [lista curta dos estados, inclusive vazio e erro quando a spec os cita]
+- **Aparelho real:** o verifier usa o BrowserStack como em `factory/agents/verifier.md`, quando as credenciais já estiverem cadastradas.
+- **Evidência no PR:** [onde o comentário cola comando, resultado, links de preview e imagens]
 
 ## Project Structure
 
@@ -68,22 +70,21 @@ specs/[###-feature]/
 
 ### Source Code (repository root)
 
-```text
-# Escolha uma estrutura quando a stack estiver decidida.
-# Apague as opções que não forem usadas.
+A stack está decidida (Expo). Onde o código mora ainda é `NEEDS CLARIFICATION`. A recomendação, se a resposta for este repositório, é o monorepo abaixo. A alternativa é outro repositório, e este plano aponta o link. Enquanto a pergunta estiver aberta, o plano descreve a pasta e não a cria.
 
-# Opção: app móvel
-app/
-├── features/
+```text
+apps/vitrine/
+├── app/                  # rotas e telas Expo (TypeScript)
 │   ├── catalog/
 │   ├── product/
 │   ├── cart/
 │   ├── checkout/
 │   └── account/
-└── tests/
+├── app.json
+└── package.json
 ```
 
-**Structure Decision**: [NEEDS CLARIFICATION até a stack e o repositório do app serem escolhidos, ou a decisão já tomada]
+**Structure Decision**: React Native com Expo (TypeScript), ADR 0001. Local do código: [NEEDS CLARIFICATION — recomendado `apps/vitrine` neste repositório; alternativa: outro repositório]
 
 ## Complexity Tracking
 

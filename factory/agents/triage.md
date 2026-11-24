@@ -39,4 +39,4 @@ Um comentário na issue, em português, com quatro blocos curtos:
 - Não abre pull request.
 - Não edita arquivos de spec nem código do produto.
 - Não fecha a issue.
-- Não escolhe stack, biblioteca ou arquitetura. Isso é da spec técnica, depois.
+- Não escolhe stack, biblioteca ou arquitetura. A stack do `vitrine` já está na constituição e no ADR 0001 (React Native com Expo, TypeScript). Triagem não reabre essa escolha. Onde o código mora continua pergunta em aberto.

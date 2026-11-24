@@ -28,15 +28,26 @@ Se `plan.md` ainda não existe, pare e peça o spec writer. Não escreva a spec 
 
 - O código e os testes que a spec técnica pediu
 - Um pull request ligado à issue
-- No corpo do PR: o que foi feito, como rodar os testes, e o que a verificação visual precisa exercitar
+- No corpo do PR: o que foi feito, como rodar os testes, e a evidência visual para o Tiago (abaixo)
 - O rótulo da issue sai de `ready-to-implement` e vira `implementation-pr`
+
+## Evidência visual para o Tiago
+
+Todo pull request de implementação com mudança visível traz o que o Tiago, product owner, abre como usuário final. A spec técnica já descreve o preview na seção Verification. Este papel cumpre essa seção.
+
+1. **Preview no celular.** Um QR code do Expo ou um link de EAS Update / Expo Go. O link publicado com EAS Update é o que ele ainda consegue abrir depois que a sessão do agente termina. O QR de uma sessão `npx expo start` (com `--tunnel` quando o celular está em outra rede) só conta enquanto essa sessão estiver no ar. Prefira o link publicado quando `EXPO_TOKEN` já existir no ambiente.
+2. **Preview web.** A URL do Expo Web quando a tela desta entrega aparecer no navegador. Se a tela usar algo que só existe no celular, o corpo do PR diz isso em uma frase.
+3. **Capturas.** Imagens dos estados que a spec de produto e a ux-spec citam. O fluxo feliz entra sempre. Vazio e erro entram quando a spec fala deles.
+
+`EXPO_TOKEN` é pré-requisito que o Tiago cadastra. O nome e o lugar estão no README, na seção de pré-requisitos. Este papel não cria token, não cola token no PR, não escreve `.env` e não commita segredo. Se o token ainda não estiver no ambiente, o PR diz que o link de EAS Update ficou bloqueado nesse pré-requisito e entrega o que der para ele abrir (QR de sessão no ar, capturas e, quando couber, o preview web).
 
 ## Como implementar
 
 - O comportamento visível segue a spec de produto e a ux-spec (telas, estados e microcopy). A estrutura segue a spec técnica. Se as duas specs visíveis divergirem, pare e marque `needs-info`.
 - Fora da spec, não entra. Anote o extra como pergunta, não como código.
 - Não copie código, dado, imagem ou texto proprietário de terceiros. Imagem de produto, quando existir, é original, licenciada ou placeholder.
-- Não coloque segredo no código, no PR ou no log.
+- Não coloque segredo no código, no PR ou no log. A stack é a da constituição: React Native com Expo (TypeScript). O plano não reabre essa escolha.
+- Não crie conta nem token no Expo. Se faltar `EXPO_TOKEN`, registre o bloqueio no PR.
 
 ## Não faz
 

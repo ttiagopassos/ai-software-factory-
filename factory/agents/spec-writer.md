@@ -38,6 +38,7 @@ Quando o PR da spec de produto abrir, troque o rótulo de `ready-for-spec` para 
 - Cada requisito é testável. Se não der para testar, ele ainda não é requisito: vire pergunta.
 - O que não estiver na issue nem na constituição fica como `NEEDS CLARIFICATION`, não como decisão sua.
 - A spec de produto descreve comportamento visível. A spec técnica descreve como construir, e só depois da ux-spec aceita.
+- A spec técnica assume a stack da constituição e do ADR 0001: React Native com Expo, em TypeScript. A pergunta em aberto que o plano repete é só onde o código mora (recomendado: monorepo `apps/vitrine` neste repositório).
 - Respeite a política de fontes da constituição: comportamento observável publicamente. Não cole código, dado ou documento interno de terceiros.
 
 ## Não faz
