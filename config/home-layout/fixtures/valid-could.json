@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "layout_version": "fixture-could",
+  "clock": "2026-11-24T16:00:00-03:00",
+  "hero": { "slides": [] },
+  "modules": [
+    {
+      "module_id": "faixa-info",
+      "type": "info_strip",
+      "order": 10,
+      "text": "Troca em até 30 dias nesta loja de exemplo",
+      "destination": "vitrine://collection/novos"
+    },
+    {
+      "module_id": "destaque-colecao",
+      "type": "collection_split",
+      "order": 20,
+      "title": "Coleção",
+      "text": "Linho cru",
+      "cta_label": "Ver coleção",
+      "destination": "vitrine://collection/linho",
+      "counter_ends_at": "2026-11-28T16:00:00-03:00",
+      "images": [
+        { "image": "hero-linho", "alt": "Detalhe de linho" },
+        { "image": "peca-camisa-linho", "alt": "Camisa de linho" }
+      ]
+    }
+  ]
+}

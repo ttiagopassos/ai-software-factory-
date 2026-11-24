@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vitrine.local/schema/home-layout.schema.json",
+  "title": "Layout da home modular",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "layout_version", "clock", "hero", "modules"],
+  "$defs": {
+    "destination": {
+      "type": "string",
+      "pattern": "^vitrine://(product|category|collection)/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "moduleCommon": {
+      "type": "object",
+      "properties": {
+        "module_id": { "type": "string", "minLength": 1 },
+        "order": { "type": "number" },
+        "title": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "min_app_version": { "type": "string", "minLength": 1 },
+        "starts_at": { "type": "string", "format": "date-time" },
+        "ends_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["module_id", "order"]
+    },
+    "shortcutItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "label", "image"],
+      "properties": {
+        "item_id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "image": { "type": "string", "minLength": 1 },
+        "destination": { "$ref": "#/$defs/destination" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": 1 },
+    "layout_version": { "type": "string", "minLength": 1 },
+    "clock": { "type": "string", "format": "date-time" },
+    "promo_strip": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "ends_at"],
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "ends_at": { "type": "string", "format": "date-time" },
+            "destination": { "$ref": "#/$defs/destination" }
+          }
+        }
+      ]
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slides"],
+      "properties": {
+        "slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slide_id", "image", "alt"],
+            "properties": {
+              "slide_id": { "type": "string", "minLength": 1 },
+              "image": { "type": "string", "minLength": 1 },
+              "alt": { "type": "string", "minLength": 1 },
+              "destination": { "$ref": "#/$defs/destination" }
+            }
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "allOf": [
+              { "$ref": "#/$defs/moduleCommon" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "items"],
+                "properties": {
+                  "module_id": { "type": "string" },
+                  "type": { "const": "category_shortcuts" },
+                  "order": { "type": "number" },
+                  "title": { "type": "string" },
+                  "visible": { "type": "boolean" },
+                  "min_app_version": { "type": "string" },
+                  "starts_at": { "type": "string" },
+                  "ends_at": { "type": "string" },
+                  "items": { "type": "array", "items": { "$ref": "#/$defs/shortcutItem" } }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              { "$ref": "#/$defs/moduleCommon" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "source"],
+                "properties": {
+                  "module_id": { "type": "string" },
+                  "type": { "const": "product_grid" },
+                  "order": { "type": "number" },
+                  "title": { "type": "string" },
+                  "visible": { "type": "boolean" },
+                  "min_app_version": { "type": "string" },
+                  "starts_at": { "type": "string" },
+                  "ends_at": { "type": "string" },
+                  "layout": { "enum": ["grid", "carousel"] },
+                  "source": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "id"],
+                    "properties": {
+                      "kind": { "enum": ["collection", "category"] },
+                      "id": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+                    }
+                  },
+                  "see_all": { "$ref": "#/$defs/destination" },
+                  "show_see_all_card": { "type": "boolean" }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              { "$ref": "#/$defs/moduleCommon" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "image", "alt"],
+                "properties": {
+                  "module_id": { "type": "string" },
+                  "type": { "const": "editorial_banner" },
+                  "order": { "type": "number" },
+                  "title": { "type": "string" },
+                  "visible": { "type": "boolean" },
+                  "min_app_version": { "type": "string" },
+                  "starts_at": { "type": "string" },
+                  "ends_at": { "type": "string" },
+                  "image": { "type": "string", "minLength": 1 },
+                  "alt": { "type": "string", "minLength": 1 },
+                  "destination": { "$ref": "#/$defs/destination" }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              { "$ref": "#/$defs/moduleCommon" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "text"],
+                "properties": {
+                  "module_id": { "type": "string" },
+                  "type": { "const": "info_strip" },
+                  "order": { "type": "number" },
+                  "title": { "type": "string" },
+                  "visible": { "type": "boolean" },
+                  "min_app_version": { "type": "string" },
+                  "starts_at": { "type": "string" },
+                  "ends_at": { "type": "string" },
+                  "text": { "type": "string", "minLength": 1 },
+                  "destination": { "$ref": "#/$defs/destination" }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              { "$ref": "#/$defs/moduleCommon" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "text", "cta_label", "images"],
+                "properties": {
+                  "module_id": { "type": "string" },
+                  "type": { "const": "collection_split" },
+                  "order": { "type": "number" },
+                  "title": { "type": "string" },
+                  "visible": { "type": "boolean" },
+                  "min_app_version": { "type": "string" },
+                  "starts_at": { "type": "string" },
+                  "ends_at": { "type": "string" },
+                  "text": { "type": "string", "minLength": 1 },
+                  "cta_label": { "type": "string", "minLength": 1 },
+                  "destination": { "$ref": "#/$defs/destination" },
+                  "counter_ends_at": { "type": "string", "format": "date-time" },
+                  "images": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["image", "alt"],
+                      "properties": {
+                        "image": { "type": "string", "minLength": 1 },
+                        "alt": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
