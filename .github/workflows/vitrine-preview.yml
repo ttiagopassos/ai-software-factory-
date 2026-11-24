@@ -1,0 +1,147 @@
+name: Preview da vitrine
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "apps/vitrine/**"
+      - ".github/workflows/vitrine-preview.yml"
+      - ".github/scripts/upsert-pr-comment.sh"
+
+concurrency:
+  group: vitrine-preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Publicar no Expo Go
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/vitrine/package-lock.json
+
+      - name: Ver se o token do Expo existe
+        id: expo-token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -n "$EXPO_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Avisar que o preview foi pulado
+        if: steps.expo-token.outputs.present != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          echo "::warning::EXPO_TOKEN ausente. O preview do Expo Go não foi publicado. Em pull request de fork o GitHub não entrega este segredo."
+          body="$(mktemp)"
+          cat > "$body" <<'EOF'
+          <!-- vitrine-preview -->
+          ## Preview no celular não publicado
+
+          Este pull request não gerou QR code nem link do Expo Go.
+
+          O segredo `EXPO_TOKEN` não está disponível para este workflow. Isso acontece quando o pull request vem de um fork (o GitHub esconde os segredos) ou quando o segredo ainda não foi cadastrado em Settings → Secrets and variables → Actions, com o nome exato `EXPO_TOKEN`.
+
+          Sem esse segredo o workflow para aqui e não fala com o Expo.
+          EOF
+          bash .github/scripts/upsert-pr-comment.sh "$PR_NUMBER" "$body"
+
+      - name: Setup EAS
+        if: steps.expo-token.outputs.present == 'true'
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          packager: npm
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Instalar
+        if: steps.expo-token.outputs.present == 'true'
+        working-directory: apps/vitrine
+        run: npm ci
+
+      - name: Criar ou reutilizar o projeto no EAS
+        if: steps.expo-token.outputs.present == 'true'
+        working-directory: apps/vitrine
+        run: |
+          set -euo pipefail
+          log="$(mktemp)"
+          set +e
+          eas init --account ttiagopassos --non-interactive --force --json --no-icon >"$log" 2>&1
+          status=$?
+          set -e
+          cat "$log"
+          if [ "$status" -ne 0 ] && ! grep -q "dynamic app configuration" "$log"; then
+            echo "eas init falhou (código $status) e não foi só a config dinâmica."
+            exit 1
+          fi
+          project_id="$(node scripts/read-eas-project-id.mjs "$log")"
+          echo "Projeto EAS: $project_id"
+          echo "EAS_PROJECT_ID=$project_id" >> "$GITHUB_ENV"
+          # eas init pode tentar gravar o app.json. O eas update exige git limpo.
+          git -C "$GITHUB_WORKSPACE" checkout -- apps/vitrine
+          dirty="$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
+          if [ -n "$dirty" ]; then
+            echo "A árvore git ficou suja depois do eas init:"
+            echo "$dirty"
+            exit 1
+          fi
+
+      - name: Publicar o preview
+        if: steps.expo-token.outputs.present == 'true'
+        id: preview
+        uses: expo/expo-github-action/preview@v8
+        with:
+          working-directory: apps/vitrine
+          qr-target: expo-go
+          comment: false
+          command: eas update --auto --branch pr-${{ github.event.number }}
+
+      - name: Comentar o QR no pull request
+        if: steps.expo-token.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+          QR: ${{ steps.preview.outputs.qr }}
+          LINK: ${{ steps.preview.outputs.link }}
+        run: |
+          set -euo pipefail
+          if [ -z "$QR" ] || [ -z "$LINK" ]; then
+            echo "O preview não devolveu QR ou link."
+            exit 1
+          fi
+          body="$(mktemp)"
+          cat > "$body" <<EOF
+          <!-- vitrine-preview -->
+          ## Preview no celular
+
+          Esta versão do Fashion Retail App já pode ser aberta no seu celular.
+
+          1. Instale o aplicativo gratuito **Expo Go** (App Store ou Google Play), se ainda não tiver.
+          2. No celular, abra a câmera ou o Expo Go e escolha escanear um QR code.
+          3. Aponte para o código abaixo. O Expo Go abre o app nesta versão do pull request.
+
+          <img alt="QR code para abrir o Fashion Retail App no Expo Go" src="${QR}" width="250" height="250" />
+
+          Se a câmera não reagir, atualize o Expo Go e tente de novo.
+
+          Página desta versão no Expo: ${LINK}
+
+          Quando este pull request receber outro commit, este comentário é atualizado sozinho.
+          EOF
+          bash .github/scripts/upsert-pr-comment.sh "$PR_NUMBER" "$body"
