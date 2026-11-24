@@ -9,4 +9,4 @@ Siga o arquivo canônico [`factory/agents/verifier.md`](../../../factory/agents/
 
 Modelo: slot `judge` (Gemini 3.1 Pro). Não chame o segundo juiz.
 
-Cole comando, resultado, links de preview e capturas no pull request. Em aparelho real, use o BrowserStack como o arquivo canônico descreve. Se não executou o fluxo, diga isso. Não invente evidência e não aplique `done`.
+Cole comando, resultado, links de preview e capturas no pull request. Em aparelho real, use o BrowserStack como o arquivo canônico descreve. Se não executou o fluxo, diga isso. Não invente evidência, não edite rótulos e não aplique `done`.

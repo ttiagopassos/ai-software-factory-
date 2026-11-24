@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Cria ou atualiza os rótulos da fábrica no GitHub.
+# O workflow .github/workflows/create-labels.yml chama este script
+# no push para main (quando este arquivo ou o workflow mudam) e no disparo manual.
+# O --force torna a lista idempotente: rótulo que já existe é atualizado.
 # Uso, na raiz do repositório, com o GitHub CLI autenticado:
 #   bash scripts/create-labels.sh
 # Ver os comandos sem chamar o GitHub:

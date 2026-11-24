@@ -27,9 +27,9 @@ Se `plan.md` ainda não existe, pare e peça o spec writer. Não escreva a spec 
 ## O que entrega
 
 - O código e os testes que a spec técnica pediu
-- Um pull request ligado à issue
+- Um pull request ligado à issue. No corpo, a primeira linha de ligação é `Refs #<numero-da-issue>` ou, se este PR conclui a issue, `Closes #<numero-da-issue>`
 - No corpo do PR: o que foi feito, como rodar os testes, e a evidência visual para o Tiago (abaixo)
-- O rótulo da issue sai de `ready-to-implement` e vira `implementation-pr`
+- Não troque rótulo. Com a issue em `ready-to-implement`, o workflow aplica `implementation-pr`. No merge, uma pessoa aceita a entrega e o workflow aplica `done`
 
 ## Evidência visual para o Tiago
 
@@ -43,7 +43,7 @@ Todo pull request de implementação com mudança visível traz o que o Tiago, p
 
 ## Como implementar
 
-- O comportamento visível segue a spec de produto e a ux-spec (telas, estados e microcopy). A estrutura segue a spec técnica. Se as duas specs visíveis divergirem, pare e marque `needs-info`.
+- O comportamento visível segue a spec de produto e a ux-spec (telas, estados e microcopy). A estrutura segue a spec técnica. Se as duas specs visíveis divergirem, pare. Não edite rótulo. No comentário da issue, uma linha sozinha: `Aplicar rótulo: needs-info`.
 - Fora da spec, não entra. Anote o extra como pergunta, não como código.
 - Não copie código, dado, imagem ou texto proprietário de terceiros. Imagem de produto, quando existir, é original, licenciada ou placeholder.
 - Não coloque segredo no código, no PR ou no log. A stack é a da constituição: React Native com Expo (TypeScript). O plano não reabre essa escolha.
@@ -53,4 +53,4 @@ Todo pull request de implementação com mudança visível traz o que o Tiago, p
 
 - Não faz merge.
 - Não se revisa como juiz. Reviewer e verifier são outros papéis e outro provedor.
-- Não muda a spec para caber no código. Se a spec estiver errada, pare e marque `needs-info`.
+- Não muda a spec para caber no código. Se a spec estiver errada, pare e peça `Aplicar rótulo: needs-info` numa linha sozinha. Não edite rótulo.

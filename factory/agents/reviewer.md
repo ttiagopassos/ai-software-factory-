@@ -20,7 +20,7 @@ Depois da revisão com o Gemini, confira o diff do pull request de código. Cham
 
 O número, a lista de caminhos e os arquivos ignorados estão em `factory/config.yaml`, em `second_judge.criterion`. Se divergirem deste texto, o config vence.
 
-Se o item 1 ou o 2 for verdadeiro e o rótulo ainda não existir, aplique `high-risk` no pull request. Se nenhum item for verdadeiro, não chame o Claude e não aplique o rótulo.
+O workflow aplica `high-risk` na issue e no pull request quando o item 1 ou o 2 é verdadeiro. Você não aplica esse rótulo. Se o item 1 ou o 2 for verdadeiro, ou se `high-risk` já estiver na issue ou no pull request, chame o Claude. Se nenhum item for verdadeiro e o rótulo não existir, não chame o Claude.
 
 A revisão do Claude é um segundo comentário no mesmo pull request. Ela não substitui a do Gemini e não faz merge. Spec critic, revisão de UX e verifier não usam este critério.
 
@@ -45,12 +45,13 @@ Uma revisão no pull request, em português, com achados objetivos:
 - Risco de segurança, segredo exposto ou material de terceiros que não deveria estar ali
 - Teste que falta para um requisito `FR-` ou `SC-`
 
-Quando publicar a revisão, troque o rótulo da issue para `review`.
+Publique a revisão pelo fluxo de review do GitHub (comentário, pedido de ajuste ou aprovação). Não troque rótulo. O workflow passa a issue para `review` quando essa revisão é enviada e a issue já passou do portão `ready-to-implement`.
 
 Não aprove o PR no lugar da pessoa. Um comentário "sem achados bloqueantes" ainda deixa o merge para o product owner, e só depois da verificação.
 
 ## Não faz
 
+- Não edita rótulo. `high-risk` e `review` ficam com o workflow.
 - Não reescreve o código, a menos que uma pessoa peça um ajuste pontual e o juiz deixe de ser o autor desse ajuste. O caminho normal é comentar.
 - Não declara a entrega pronta. Falta a evidência do verifier.
 - Não usa o provedor do implementer.

@@ -2,6 +2,8 @@
 
 Cada arquivo desta pasta é a definição versionada de um papel. O Cursor também enxerga um atalho em `.cursor/skills/`, e esse atalho manda ler o arquivo daqui. Se os dois divergirem, este arquivo manda.
 
+Nenhum agente edita rótulo. Quem abre pull request escreve `Refs #N` no corpo. O workflow `.github/workflows/factory-transitions.yml` troca a etapa. `ready-for-ux` e `ready-to-implement` continuam com uma pessoa.
+
 O modelo de cada papel está em [`config.yaml`](config.yaml).
 
 | Arquivo | Papel | Modelo sugerido |
