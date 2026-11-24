@@ -13,19 +13,19 @@ product:
   summary: >
     Aplicativo móvel de e-commerce de moda, com catálogo, página de produto,
     sacola, checkout e conta.
-  status: not-started
+  status: in-progress
   source_policy: public-observable-behavior-only
   stack:
     framework: react-native
     tooling: expo
     language: typescript
     adr: docs/adr/0001-stack-react-native-expo.md
-    code_location: undecided
+    code_location: apps/vitrine
     code_location_recommendation: apps/vitrine
     note: >
-      Decisão do product owner em 2026-11-24. O app ainda não começa.
-      Onde o código mora continua em aberto. A recomendação é monorepo
-      neste repositório, pasta apps/vitrine. Outro repositório é resposta válida.
+      Decisão do product owner em 2026-11-24, registrada de novo na
+      spec 2 (Q9). A home modular está em apps/vitrine. O layout
+      publicado está em config/home-layout.
 
 pipeline:
   description: >

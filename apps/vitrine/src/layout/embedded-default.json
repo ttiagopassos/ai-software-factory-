@@ -1,0 +1,76 @@
+{
+  "schema_version": "1",
+  "layout_version": "embedded-1",
+  "clock": { "now": "2026-11-24T15:00:00.000Z" },
+  "hero": {
+    "slides": [
+      {
+        "id": "embedded-linho",
+        "image_key": "hero-linho",
+        "alt": "Peças de linho em tons de areia",
+        "destination": { "kind": "collection", "id": "linho-verao" }
+      },
+      {
+        "id": "embedded-noite",
+        "image_key": "hero-noite",
+        "alt": "Vestidos e casacos para a noite",
+        "destination": { "kind": "collection", "id": "noite-clara" }
+      },
+      {
+        "id": "embedded-oficina",
+        "image_key": "hero-oficina",
+        "alt": "Camisas e calças de trabalho",
+        "destination": { "kind": "collection", "id": "oficina" }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "module_id": "atalhos-padrao",
+      "type": "category_shortcuts",
+      "order": 10,
+      "visible": true,
+      "title": "Categorias",
+      "items": [
+        {
+          "item_id": "camisas",
+          "label": "Camisas",
+          "image_key": "cat-camisas",
+          "alt": "Atalho para camisas",
+          "destination": { "kind": "category", "id": "camisas" }
+        },
+        {
+          "item_id": "calcas",
+          "label": "Calças",
+          "image_key": "cat-calcas",
+          "alt": "Atalho para calças",
+          "destination": { "kind": "category", "id": "calcas" }
+        },
+        {
+          "item_id": "vestidos",
+          "label": "Vestidos",
+          "image_key": "cat-vestidos",
+          "alt": "Atalho para vestidos",
+          "destination": { "kind": "category", "id": "vestidos" }
+        },
+        {
+          "item_id": "casacos",
+          "label": "Casacos",
+          "image_key": "cat-casacos",
+          "alt": "Atalho para casacos",
+          "destination": { "kind": "category", "id": "casacos" }
+        }
+      ]
+    },
+    {
+      "module_id": "vitrine-padrao",
+      "type": "product_grid",
+      "order": 20,
+      "visible": true,
+      "title": "Peças",
+      "layout": "carousel",
+      "source": { "kind": "collection", "id": "linho-verao" },
+      "see_all": { "kind": "collection", "id": "linho-verao" }
+    }
+  ]
+}

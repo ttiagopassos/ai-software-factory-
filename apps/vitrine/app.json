@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Fashion Retail App",
+    "slug": "vitrine",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFFFFF",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.vitrine.fashion"
+    },
+    "android": {
+      "package": "app.vitrine.fashion",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "homeLayoutUrl": "https://raw.githubusercontent.com/ttiagopassos/ai-software-factory-/main/config/home-layout/home-layout.json",
+      "appVersion": "1.0.0"
+    }
+  }
+}

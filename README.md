@@ -2,9 +2,9 @@
 
 Este repositório é a **fábrica**, não o produto. A fábrica é o processo, escrito em arquivos versionados, que leva uma ideia até software em produção. Agentes de IA executam as etapas. Uma pessoa aprova a especificação antes do código e aprova a entrega no fim.
 
-O primeiro produto previsto é um aplicativo móvel de e-commerce de moda. O nome genérico é **Fashion Retail App**. O codinome é `vitrine`. O corte previsto cobre catálogo, página de produto, sacola, checkout e conta. A stack está decidida: **React Native com Expo (TypeScript)**, registrada no [ADR 0001](docs/adr/0001-stack-react-native-expo.md). O app não começa neste passo. Aqui está o esqueleto da fábrica e essa decisão.
+O primeiro produto previsto é um aplicativo móvel de e-commerce de moda. O nome genérico é **Fashion Retail App**. O codinome é `vitrine`. O corte previsto cobre catálogo, página de produto, sacola, checkout e conta. A stack está decidida: **React Native com Expo (TypeScript)**, registrada no [ADR 0001](docs/adr/0001-stack-react-native-expo.md). A home modular mora em `apps/vitrine`. O layout publicado mora em `config/home-layout`.
 
-**Pergunta em aberto:** o código do app fica neste repositório ou em outro? A recomendação é um monorepo neste repositório, na pasta `apps/vitrine`. Outro repositório também é uma resposta válida. Enquanto essa pergunta estiver sem resposta, a fábrica não cria a pasta.
+**Onde o código mora:** a spec da home modular (decisão Q9) fechou o monorepo neste repositório, na pasta `apps/vitrine`. O restante do produto (sacola completa, checkout e conta) ainda não tem spec.
 
 A definição segue duas referências públicas, sem copiar o código delas:
 
@@ -172,7 +172,7 @@ O verifier, com essas credenciais, usa o BrowserStack assim: o link web do previ
 
 Antes de abrir a primeira issue de verdade, vale editar:
 
-1. Os espaços em branco da [constituição](.specify/memory/constitution.md). A stack (Expo) já está na seção Stack e no [ADR 0001](docs/adr/0001-stack-react-native-expo.md). Falta responder onde o código mora: `apps/vitrine` neste repositório, como recomendado, ou outro repositório.
+1. Os espaços em branco da [constituição](.specify/memory/constitution.md). A stack (Expo) já está na seção Stack e no [ADR 0001](docs/adr/0001-stack-react-native-expo.md). A home modular já mora em `apps/vitrine`, pela decisão Q9 da spec 2. A constituição ainda pede a sua ratificação dessa frase.
 2. Os ids de modelo em [`factory/config.yaml`](factory/config.yaml). O juiz padrão é o Gemini 3.1 Pro. O segundo juiz é o Claude, no critério de 400 linhas, auth, pagamento, dados ou rótulo `high-risk`.
 3. Os nomes dos rótulos, se quiser outro vocabulário. Se mudar aqui, mude também o script e os agentes.
 4. O rascunho em [`docs/backlog/001-vitrine-discovery-product-spec.md`](docs/backlog/001-vitrine-discovery-product-spec.md), e só então cole o texto numa issue. O [ux-spec de exemplo](docs/backlog/001-vitrine-ux-spec.md) mostra a etapa seguinte. Ele não está aprovado e não autoriza código.
